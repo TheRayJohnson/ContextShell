@@ -704,8 +704,9 @@ BOOL WINAPI NtUserTrackPopupMenu(HMENU hMenu, uint32_t uFlags, int x, int y, HWN
 		invoke(hMenu, uFlags, { x, y });
 		_loader.contextmenuhandler = false;
 		is_in_taskbar = false;
-		return result;
 	}
+	// Outside __finally: returning from it during unwinding is undefined behaviour (C4532).
+	return result;
 }
 
 BOOL WINAPI TrackPopupMenuProc(HMENU hMenu, uint32_t uFlags, int x, int y, [[maybe_unused]] int nReserved, HWND hWnd, [[maybe_unused]] const RECT *prcRect)
