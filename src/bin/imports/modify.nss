@@ -26,7 +26,6 @@ modify(mode=mode.multiple
 		id.map_network_drive,
 		id.disconnect_network_drive,
 		id.format,
-		id.eject,
 		id.give_access_to,
 		id.include_in_library,
 		id.print

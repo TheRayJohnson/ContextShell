@@ -30,6 +30,21 @@
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="40" />
 						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="Auto" />
+					</Grid.ColumnDefinitions>
+					<TextBlock Style="{StaticResource IconText}" Text="&#xE8C8;" />
+					<StackPanel Grid.Column="1" VerticalAlignment="Center">
+						<TextBlock Text="Same-name items from other apps" />
+						<TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Text="Some apps, such as FastCopy, add their own Copy, Paste or Delete next to the Windows ones. Choose which to show." />
+					</StackPanel>
+					<ComboBox x:Name="LookalikeBox" Grid.Column="2" MinWidth="160" SelectionChanged="LookalikeBox_SelectionChanged" />
+				</Grid>
+			</Border>
+			<Border Style="{StaticResource SettingRow}">
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="40" />
+						<ColumnDefinition Width="*" />
 					</Grid.ColumnDefinitions>
 					<TextBlock Style="{StaticResource IconText}" Text="&#xE82F;" />
 					<CheckBox x:Name="TipsBox" Grid.Column="1" Style="{StaticResource ToggleSwitch}" Checked="Tips_Changed" Unchecked="Tips_Changed">

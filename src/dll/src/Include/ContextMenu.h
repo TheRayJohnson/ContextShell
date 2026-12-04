@@ -82,6 +82,8 @@ namespace Nilesoft
 			uint32_t wid = 0;
 			uint32_t hash = 0;
 			MUID *ui = nullptr;
+			// Title matches a Windows item, but another item in the same menu is the real one.
+			bool not_native = false;
 			string name;
 			string title;
 			string keys;
@@ -110,6 +112,13 @@ namespace Nilesoft
 
 			uint32_t uid() const { return ui ? ui->id : hash; }
 		};
+
+		// Sort key for "which of these items is the Windows one": Explorer gives its own items the
+		// lowest command IDs. Items with no usable ID sort last.
+		inline uint32_t native_order(const menuitem_t *item)
+		{
+			return (item->wid == 0 || item->wid == static_cast<uint32_t>(-1)) ? UINT32_MAX : item->wid;
+		}
 
 		struct WND
 		{
@@ -584,6 +593,9 @@ plutovg_move_to(pluto, start.x, start.y);
 					bool keys = true;
 					int image = 1;
 					int position = 1;
+					// Items with a Windows item's title added by another app: 0 show both,
+					// 1 Windows item only, 2 the other app's item only.
+					int lookalike = 0;
 					
 					struct
 					{
@@ -734,6 +746,7 @@ plutovg_move_to(pluto, start.x, start.y);
 			int Uninitialize();
 			int InvokeCommand(int id);	
 			void build_system_menuitems(HMENU hMenu, menuitem_t *menu, bool is_root = false);
+			void resolve_native_identity(menuitem_t *menu);
 			void build_main_system_menuitems(menuitem_t *menu, bool is_root = false);
 
 

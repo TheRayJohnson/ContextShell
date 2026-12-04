@@ -75,6 +75,19 @@
 
 		// auto set image and group
 		auto = boolean value
+
+		// Another app adds an item with a Windows item's name (such as its own Copy):
+		// 0 = show both, 1 = Windows item only, 2 = the other app's item only
+		lookalike = 0
+
+		remove
+		{
+			// Remove items with the same title. A Windows item is kept when an
+			// app's item with the same name comes before it.
+			duplicate = boolean value
+			disabled = boolean value
+			separator = boolean value
+		}
 	}
 
 	// Disable/Enable new items processing

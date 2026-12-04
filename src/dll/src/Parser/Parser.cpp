@@ -907,6 +907,7 @@ namespace Nilesoft
 				{MENU_POSITION, &sets->modify_items.position},
 				{MENU_SEPARATOR, &sets->modify_items.separator},
 				{IDENT_AUTO, &sets->modify_items.auto_image_group},
+				{IDENT_LOOKALIKE, &sets->modify_items.lookalike},
 				{IDENT_REMOVE, nullptr, {
 					{IDENT_DUPLICATE, &sets->modify_items.remove.duplicate },
 					{IDENT_DISABLED, &sets->modify_items.remove.disabled },

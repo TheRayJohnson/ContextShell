@@ -20,6 +20,8 @@ namespace ContextShell.Settings.Pages
 			InitializeComponent();
 			foreach(var d in ShellConfig.Delays)
 				DelayBox.Items.Add(new ComboBoxItem { Content = d.Label, Tag = d.Value });
+			foreach(var l in ShellConfig.Lookalikes)
+				LookalikeBox.Items.Add(new ComboBoxItem { Content = l.Label, Tag = l.Value });
 			Refresh();
 		}
 
@@ -29,7 +31,7 @@ namespace ContextShell.Settings.Pages
 			var shell = _main.Shell;
 
 			Sections.Children.Clear();
-			foreach(var section in ShellConfig.Sections.Where(s => shell.HasSection(s.File)))
+			foreach(var section in ShellConfig.Sections.Where(s => s.Optional || shell.HasSection(s.File)))
 			{
 				var toggle = new CheckBox { Style = (Style)FindResource("ToggleSwitch"), IsChecked = shell.IsSectionOn(section.File) };
 				var text = new StackPanel();
@@ -53,6 +55,7 @@ namespace ContextShell.Settings.Pages
 			var best = ShellConfig.Delays.OrderBy(d => Math.Abs(d.Value - delay)).First();
 			DelayBox.SelectedIndex = Array.IndexOf(ShellConfig.Delays, best);
 			TipsBox.IsChecked = shell.Tooltips;
+			LookalikeBox.SelectedIndex = Array.FindIndex(ShellConfig.Lookalikes, l => l.Value == shell.Lookalike);
 
 			bool registered = IsRegistered();
 			RegisteredText.Text = registered
@@ -80,6 +83,12 @@ namespace ContextShell.Settings.Pages
 		{
 			if(!_loading && DelayBox.SelectedItem is ComboBoxItem item)
 				_main.Shell.ShowDelay = (int)item.Tag;
+		}
+
+		private void LookalikeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+		{
+			if(!_loading && LookalikeBox.SelectedItem is ComboBoxItem item)
+				_main.Shell.Lookalike = (int)item.Tag;
 		}
 
 		private void Tips_Changed(object sender, RoutedEventArgs e)

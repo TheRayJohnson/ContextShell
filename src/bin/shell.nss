@@ -20,6 +20,7 @@ import lang if(path.exists(loc_path + sys.lang + ".nss"),
 import 'imports/theme.nss'
 import 'imports/images.nss'
 import 'imports/modify.nss'
+// [off] import 'imports/eject.nss'
 
 menu(mode="multiple" title=loc.pin_unpin image=icon.pin)
 {

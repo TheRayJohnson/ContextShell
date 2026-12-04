@@ -762,6 +762,7 @@ namespace Nilesoft
 
 		constexpr auto IDENT_MODIFY = 0x0E32936DU;
 		constexpr auto IDENT_DUPLICATE = 0x1DDAB4A0U;
+		constexpr auto IDENT_LOOKALIKE = 0xE8582640U;
 
 		//
 		// menu property mode

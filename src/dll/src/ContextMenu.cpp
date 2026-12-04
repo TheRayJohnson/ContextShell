@@ -835,7 +835,7 @@ namespace Nilesoft
 					mii->title.normalize = item->name;
 					mii->keys = item->keys;
 
-					if(!mii->ui)
+					if(!mii->ui && !item->not_native)
 						mii->ui = Initializer::get_muid(mii->hash);
 
 					if(mii->ui)
@@ -847,7 +847,9 @@ namespace Nilesoft
 					else
 					{
 						mii->id = mii->hash;
-						mii->image.expr = _cache->get_image(mii->id);
+						// A look-alike of a Windows item keeps its own icon (or none), so it can be told apart.
+						if(!item->not_native)
+							mii->image.expr = _cache->get_image(mii->id);
 					}
 
 					_this.id = mii->id;
@@ -3078,6 +3080,9 @@ namespace Nilesoft
 				if(_context.eval_number(sets->modify_items.position, obj))
 					_settings.modify_items.position = obj.to_number<int>();
 
+				if(_context.eval_number(sets->modify_items.lookalike, obj))
+					_settings.modify_items.lookalike = obj.to_number<int>();
+
 				if(_context.eval_number(sets->modify_items.remove.duplicate, obj))
 					_settings.modify_items.remove.duplicate = obj.to_number<bool>();
 
@@ -3113,6 +3118,7 @@ namespace Nilesoft
 				_settings.modify_items.separator = false;
 				_settings.modify_items.keys = false;
 				_settings.modify_items.remove.duplicate = false;
+				_settings.modify_items.lookalike = 0;
 				_settings.modify_items.remove.disabled = false;
 				_settings.modify_items.remove.separator = false;
 			}
@@ -4292,6 +4298,13 @@ namespace Nilesoft
 									{
 										if(im->type == item->type)
 										{
+											// Same title as a Windows item, and this one has the lower command ID:
+											// it is the Windows item and the earlier one came from an extension
+											// (FastCopy adds its own "Copy"). Keep both; resolve_native_identity
+											// gives the Windows identity to this one only.
+											if(item->ui && native_order(item.get()) < native_order(im))
+												break;
+
 											found_duplicate = 1;
 											if(im->disabled)
 											{
@@ -4304,8 +4317,8 @@ namespace Nilesoft
 											break;
 										}
 									}
+									indexof++;
 								}
-								indexof++;
 							}
 							
 							if(found_duplicate == 1)
@@ -4334,6 +4347,68 @@ namespace Nilesoft
 					}
 				}
 			}
+
+			resolve_native_identity(menu);
+		}
+
+		// Windows items are recognised by their title. A shell extension can add an item with the
+		// same title as a Windows item (FastCopy adds "Copy", "Delete" and "Paste"), and both would
+		// then get the Windows identity and icon, so the extension's item looks like the real one.
+		// Explorer gives its own static items the lowest command IDs in the menu and every handler
+		// gets a range after them, so when several items in one menu claim the same identity, the
+		// one with the lowest command ID keeps it and the others are treated as third-party items.
+		void ContextMenu::resolve_native_identity(menuitem_t *menu)
+		{
+			// Pick the Windows item of each group first, before any identity is cleared.
+			std::vector<menuitem_t *> owners(menu->items.size(), nullptr);
+			for(size_t i = 0; i < menu->items.size(); i++)
+			{
+				auto item = menu->items[i];
+				if(!item->ui)
+					continue;
+
+				menuitem_t *owner = item;
+				for(auto other : menu->items)
+				{
+					if(other->ui == item->ui && native_order(other) < native_order(owner))
+						owner = other;
+				}
+				owners[i] = owner;
+			}
+
+			std::vector<menuitem_t *> windows_items; // Windows items that have at least one look-alike
+			for(size_t i = 0; i < menu->items.size(); i++)
+			{
+				auto item = menu->items[i];
+				if(owners[i] && owners[i] != item)
+				{
+					item->ui = nullptr;
+					item->not_native = true;
+					if(std::find(windows_items.begin(), windows_items.end(), owners[i]) == windows_items.end())
+						windows_items.push_back(owners[i]);
+				}
+			}
+
+			// modify.lookalike: 1 keeps only the Windows item, 2 keeps only the other app's items.
+			// Sub-menus are never removed: the system menu map may point at them.
+			auto lookalike = _settings.modify_items.lookalike;
+			if(lookalike != 1 && lookalike != 2)
+				return;
+
+			auto &items = menu->items;
+			items.erase(std::remove_if(items.begin(), items.end(), [&](menuitem_t *item)
+			{
+				if(item->is_menu())
+					return false;
+
+				bool remove = lookalike == 1
+					? item->not_native
+					: std::find(windows_items.begin(), windows_items.end(), item) != windows_items.end();
+
+				if(remove)
+					delete item;
+				return remove;
+			}), items.end());
 		}
 
 		bool ContextMenu::Initialize()

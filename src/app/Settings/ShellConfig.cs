@@ -12,6 +12,9 @@ namespace ContextShell.Settings
 		public string Title;
 		public string Description;
 		public string Glyph;
+		// Shown even when shell.nss has no import line for it (counts as off). For sections added after
+		// release: an edited shell.nss is not replaced on upgrade, so it may never get the line.
+		public bool Optional;
 	}
 
 	/// <summary>
@@ -26,6 +29,8 @@ namespace ContextShell.Settings
 		{
 			new MenuSection { File = "modify", Title = "Tidy up Windows items", Glyph = "",
 				Description = "Groups Pin/Unpin and rarely used items into submenus and hides a few you rarely need." },
+			new MenuSection { File = "eject", Title = "Eject under More options", Glyph = "", Optional = true,
+				Description = "Moves Eject for USB, DVD and mounted disk image drives into More options. Off keeps it at the top of the menu." },
 			new MenuSection { File = "file-manage", Title = "File manage", Glyph = "",
 				Description = "Copy path, change extension, take ownership, register DLLs and more." },
 			new MenuSection { File = "terminal", Title = "Terminal", Glyph = "",
@@ -36,6 +41,11 @@ namespace ContextShell.Settings
 				Description = "Jump to common folders and Windows settings pages." },
 			new MenuSection { File = "taskbar", Title = "Taskbar menu", Glyph = "",
 				Description = "Adds apps, window tools and ContextShell shortcuts to the taskbar right-click menu." },
+		};
+
+		public static readonly (int Value, string Label)[] Lookalikes =
+		{
+			(0, "Show both"), (1, "Windows only"), (2, "Other app only"),
 		};
 
 		public static readonly (int Value, string Label)[] Delays =
@@ -83,7 +93,7 @@ namespace ContextShell.Settings
 			_store.Stage(_store.ShellNss, text);
 		}
 
-		private static readonly Regex SettingLine = new Regex(@"(?<key>\b(showdelay|tip\.enabled))\s*=\s*(?<value>[^\s\r\n]+)", RegexOptions.IgnoreCase);
+		private static readonly Regex SettingLine = new Regex(@"(?<key>\b(showdelay|tip\.enabled|modify\.lookalike))\s*=\s*(?<value>[^\s\r\n]+)", RegexOptions.IgnoreCase);
 
 		private string GetSetting(string key)
 		{
@@ -118,6 +128,13 @@ namespace ContextShell.Settings
 		{
 			get => int.TryParse(GetSetting("showdelay"), out var v) ? v : 200;
 			set => SetSetting("showdelay", value.ToString());
+		}
+
+		/// <summary>modify.lookalike: what to show when another app adds an item with a Windows item's name.</summary>
+		public int Lookalike
+		{
+			get => int.TryParse(GetSetting("modify.lookalike"), out var v) && v >= 0 && v <= 2 ? v : 0;
+			set => SetSetting("modify.lookalike", value.ToString());
 		}
 
 		public bool Tooltips

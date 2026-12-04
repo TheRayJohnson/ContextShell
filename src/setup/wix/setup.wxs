@@ -77,6 +77,7 @@
 						<File Id='theme.nss' Source='$(var.bin)\imports\theme.nss' />
 						<File Id='goto.nss' KeyPath='yes' Source='$(var.bin)\imports\goto.nss' />
 						<File Id='modify.nss' Source='$(var.bin)\imports\modify.nss' />
+						<File Id='eject.nss' Source='$(var.bin)\imports\eject.nss' />
 						<File Id='images.nss' Source='$(var.bin)\imports\images.nss' />
 						<File Id='taskbar.nss' Source='$(var.bin)\imports\taskbar.nss' />
 						<File Id='develop.nss' Source='$(var.bin)\imports\develop.nss' />
