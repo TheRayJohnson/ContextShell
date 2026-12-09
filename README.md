@@ -21,6 +21,8 @@ config language, and adds a settings app, a theme editor and a proper installer.
 * **Themes that follow Windows light and dark mode**, including Liquid Glass: a translucent, frosted menu with a bright edge.
 * **Copy contents**: copy the text of one or more files straight from the right-click menu (File manage > Copy
   contents). Several files are copied with a header line naming each one. Binary files are skipped.
+* **Run PowerShell scripts as administrator**: hold `Shift` while you click **Run with PowerShell** (or **Run with PowerShell 7**) on a `.ps1` file
+  to run it elevated, with the usual UAC prompt. The script starts in its own folder either way.
 * Add custom items: sub-menus, menu items, separators, multi-column menus.
 * Modify, move, or remove existing items added by Windows or by third-party software.
 * Works on files, folders, drives, desktop, the navigation pane (Quick Access, This PC), and the taskbar.

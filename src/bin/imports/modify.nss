@@ -4,6 +4,30 @@ modify(mode=mode.multiple
 	where=this.id(id.restore_previous_versions,id.cast_to_device)
 	vis=vis.remove)
 
+// Run with PowerShell (.ps1): hold Shift to run the script as administrator.
+// Windows' own item can't be elevated, so it is replaced with one that runs the
+// same command, starting in the script's folder.
+modify(type='file' where=this.id==id.run_with_powershell vis=vis.remove)
+item(mode='single' type='file' find='.ps1' pos=1
+	title=id.run_with_powershell.title
+	image=icon.run_with_powershell
+	tip=["\xE1A7 Hold [SHIFT] to run as administrator", tip.info, 1.0]
+	admin=key.shift()
+	cmd='powershell.exe'
+	args=`-NoLogo -Command "if((Get-ExecutionPolicy) -ne 'AllSigned') { Set-ExecutionPolicy -Scope Process Bypass }; Set-Location -LiteralPath '@str.replace(sel.dir, "'", "''")'; & '@str.replace(sel.path, "'", "''")'"`)
+
+// Same for "Run with PowerShell 7", the item PowerShell 7's installer adds.
+// Its title isn't translated, so it is matched by name.
+modify(type='file' where=str.equals(this.name, "run with powershell 7") vis=vis.remove)
+item(mode='single' type='file' find='.ps1' pos=2
+	where=path.exists('@sys.prog\PowerShell\7\pwsh.exe')
+	title='Run with PowerShell 7'
+	image='@sys.prog\PowerShell\7\pwsh.exe'
+	tip=["\xE1A7 Hold [SHIFT] to run as administrator", tip.info, 1.0]
+	admin=key.shift()
+	cmd='@sys.prog\PowerShell\7\pwsh.exe'
+	args=`-NoLogo -Command "Set-Location -LiteralPath '@str.replace(sel.dir, "'", "''")'; & '@str.replace(sel.path, "'", "''")'"`)
+
 modify(type="recyclebin" where=window.is_desktop and this.id==id.empty_recycle_bin pos=1 sep)
 
 modify(find="unpin*" pos="bottom" menu="Pin/Unpin")
