@@ -120,6 +120,23 @@ namespace Nilesoft
 			return (item->wid == 0 || item->wid == static_cast<uint32_t>(-1)) ? UINT32_MAX : item->wid;
 		}
 
+		// Windows' file edit items. Copy tools (FastCopy, TeraCopy) add their own items with these names.
+		inline bool is_edit_item(uint32_t id)
+		{
+			switch(id)
+			{
+				case IDENT_ID_CUT:
+				case IDENT_ID_COPY:
+				case IDENT_ID_PASTE:
+				case IDENT_ID_PASTE_SHORTCUT:
+				case IDENT_ID_DELETE:
+				case IDENT_ID_RENAME:
+				case IDENT_ID_CREATE_SHORTCUT:
+					return true;
+			}
+			return false;
+		}
+
 		struct WND
 		{
 			struct window_t

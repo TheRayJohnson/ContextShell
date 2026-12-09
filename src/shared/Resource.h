@@ -33,7 +33,7 @@ namespace Nilesoft
 #define APP_FILENAME_TITLE		L"shell"
 
 #define	APP_PRODUCT_VERSION		L"1.9"
-#define	APP_VERSION				L"1.9.24"
+#define	APP_VERSION				L"1.9.25"
 //#define APP_VERSION_FULL		L"1.9 build 19"
 
 constexpr auto APP_EMAIL		= L"https://github.com/TheRayJohnson/ContextShell/issues";

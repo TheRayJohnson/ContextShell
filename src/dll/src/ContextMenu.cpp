@@ -4305,6 +4305,12 @@ namespace Nilesoft
 											if(item->ui && native_order(item.get()) < native_order(im))
 												break;
 
+											// Copy, Paste and the other edit items are never true duplicates: an app
+											// item with the same name (FastCopy's "Paste") is a different action, in
+											// whichever order they come. Keep both; modify.lookalike decides.
+											if(item->ui && is_edit_item(item->ui->id))
+												break;
+
 											found_duplicate = 1;
 											if(im->disabled)
 											{
@@ -4389,13 +4395,38 @@ namespace Nilesoft
 				}
 			}
 
-			// modify.lookalike: 1 keeps only the Windows item, 2 keeps only the other app's items.
+			auto &items = menu->items;
+
+			// The duplicate check keeps every look-alike of an edit item (see build_system_menuitems).
+			// Remove true duplicates among them: the same app registered twice (FastCopy for the
+			// current user and for all users) adds its "Copy" twice. The first one stays.
 			// Sub-menus are never removed: the system menu map may point at them.
+			if(_settings.modify_items.remove.duplicate)
+			{
+				std::vector<menuitem_t *> seen;
+				items.erase(std::remove_if(items.begin(), items.end(), [&](menuitem_t *item)
+				{
+					if(!item->not_native || item->is_menu())
+						return false;
+
+					for(auto s : seen)
+					{
+						if(s->hash == item->hash && s->type == item->type)
+						{
+							delete item;
+							return true;
+						}
+					}
+					seen.push_back(item);
+					return false;
+				}), items.end());
+			}
+
+			// modify.lookalike: 1 keeps only the Windows item, 2 keeps only the other app's items.
 			auto lookalike = _settings.modify_items.lookalike;
 			if(lookalike != 1 && lookalike != 2)
 				return;
 
-			auto &items = menu->items;
 			items.erase(std::remove_if(items.begin(), items.end(), [&](menuitem_t *item)
 			{
 				if(item->is_menu())
