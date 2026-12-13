@@ -16,6 +16,8 @@ windows_notepad="Windows 记事本"
 // file-manage.nss
 file_manage="文件管理"
 copy_multiple_paths='复制选中的 (@sel.count) 个项目'
+copy_contents="复制内容"
+copy_all_contents='复制 (@sel.count) 个文件的内容'
 all="全选"
 invert="反选"
 none="全不选"

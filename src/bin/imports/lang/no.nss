@@ -14,6 +14,8 @@ windows_notepad="Windows notepad"
 
 // file-manage.nss
 file_manage="Administrer fil"
+copy_contents="Kopier innhold"
+copy_all_contents='Kopier innholdet i (@sel.count) filer'
 all="Alle"
 invert="Inverter"
 none="Ingen"

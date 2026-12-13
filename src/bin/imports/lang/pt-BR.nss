@@ -14,6 +14,8 @@ windows_notepad="Bloco de Notas"
 
 // file-manage.nss
 file_manage="Gerenciamento de arquivos"
+copy_contents="Copiar conteúdo"
+copy_all_contents='Copiar conteúdo de (@sel.count) arquivos'
 all="Todos"
 invert="Inverter"
 none="Nenhum"

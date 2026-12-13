@@ -15,6 +15,8 @@ windows_notepad="Windows not defteri"
 // file-manage.nss
 file_manage="Dosya yönetimi"
 copy_multiple_paths="(@sel.count) öğe seçildi, kopyala"
+copy_contents="İçeriği kopyala"
+copy_all_contents='(@sel.count) dosyanın içeriğini kopyala'
 all="Tümü"
 invert="Ters çevir"
 none="Hiçbiri"

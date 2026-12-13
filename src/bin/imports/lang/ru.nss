@@ -15,6 +15,8 @@ windows_notepad="Блокнот"
 // file-manage.nss
 file_manage="Менеджер файлов"
 copy_multiple_paths='Скопировать пути выбранных элементов (@sel.count)'
+copy_contents="Копировать содержимое"
+copy_all_contents='Копировать содержимое файлов (@sel.count)'
 all="Все"
 invert="Инвертировать выделение"
 none="Ничего"

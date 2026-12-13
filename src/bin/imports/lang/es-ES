@@ -15,6 +15,8 @@ windows_notepad="Bloc de Notas"
 // file-manage.nss
 file_manage="Gestión de Archivos"
 copy_multiple_paths='Copiar (@sel.count) elementos seleccionados'
+copy_contents="Copiar contenido"
+copy_all_contents='Copiar contenido de (@sel.count) archivos'
 all="Todos"
 invert="Inverso"
 none="Nada"

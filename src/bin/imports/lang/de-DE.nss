@@ -14,6 +14,8 @@ windows_notepad="Windows-Notpad"
 
 // file-manage.nss
 file_manage="Dateiverwaltung"
+copy_contents="Inhalt kopieren"
+copy_all_contents='Inhalt von (@sel.count) Dateien kopieren'
 all="Alle"
 invert="Umkehren"
 none="Keiner"

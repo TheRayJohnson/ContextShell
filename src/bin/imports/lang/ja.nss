@@ -15,6 +15,8 @@ windows_notepad="Windows メモ帳"
 // file-manage.nss
 file_manage="ファイル管理"
 copy_multiple_paths='選択済みの (@sel.count) 項目をコピー'
+copy_contents="内容をコピー"
+copy_all_contents='(@sel.count) 個のファイルの内容をコピー'
 all="すべて"
 invert="反転"
 none="なし"

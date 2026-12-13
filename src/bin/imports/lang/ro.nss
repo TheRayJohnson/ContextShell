@@ -15,6 +15,8 @@ windows_notepad="Windows Notepad"
 // file-manage.nss
 file_manage="Gestionare fișiere"
 copy_multiple_paths='Copiază (@sel.count) (de) elemente selectate'
+copy_contents="Copiază conținutul"
+copy_all_contents='Copiază conținutul fișierelor selectate (@sel.count)'
 all="Toate"
 invert="Inversează"
 none="Nimic"

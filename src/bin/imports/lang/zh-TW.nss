@@ -15,6 +15,8 @@ windows_notepad="Windows 記事本"
 // file-manage.nss
 file_manage="檔案管理"
 copy_multiple_paths='複製選中的 (@sel.count) 個項目'
+copy_contents="複製內容"
+copy_all_contents='複製 (@sel.count) 個檔案的內容'
 all="全選"
 invert="反向選擇"
 none="全部不選"

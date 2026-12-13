@@ -15,6 +15,8 @@ windows_notepad="Beležnica za Windows"
 // file-manage.nss
 file_manage="Upravljanje datotek"
 copy_multiple_paths='Kopiraj izbrane elemente (@sel.count)'
+copy_contents="Kopiraj vsebino"
+copy_all_contents='Kopiraj vsebino izbranih datotek (@sel.count)'
 all="Vse"
 invert="Obrni izbor"
 none="Nič"

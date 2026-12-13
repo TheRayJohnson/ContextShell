@@ -15,6 +15,8 @@ windows_notepad="Windows 메모장"
 // file-manage.nss
 file_manage="파일 관리"
 copy_multiple_paths='선택한 항목 복사 (@sel.count)'
+copy_contents="내용 복사"
+copy_all_contents='파일 (@sel.count)개의 내용 복사'
 all="모두"
 invert="반전"
 none="없음"

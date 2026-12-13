@@ -13,6 +13,8 @@ windows_notepad="مفكرة الويندوز"
 
 // file-manage.nss
 file_manage="ادارة الملفات"
+copy_contents="نسخ المحتويات"
+copy_all_contents='نسخ محتويات الملفات المحددة (@sel.count)'
 change_extension="تغير الملحقات"
 take_ownership="Take ownership"
 show_hide="اظهار/اخفاء"
