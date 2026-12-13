@@ -37,6 +37,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)Common\**\*.cs" Link="Common\%(RecursiveDir)%(Filename)%(Extension)" />
     <Page Include="$(MSBuildThisFileDirectory)Common\**\*.xaml" Link="Common\%(RecursiveDir)%(Filename)%(Extension)" />
     <Resource Include="$(MSBuildThisFileDirectory)Common\Assets\logo.png" Link="Assets\logo.png" />
+    <!-- UI translations. WithCulture=false keeps them inside the exe: no satellite DLLs to install. -->
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Common\Lang\*.txt" LogicalName="ContextShell.Lang.%(Filename).txt" WithCulture="false" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Runtime.Serialization" />
   </ItemGroup>

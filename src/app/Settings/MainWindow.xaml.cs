@@ -20,8 +20,9 @@ namespace ContextShell.Settings
 			Store = store;
 			Shell = new ShellConfig(store);
 			InitializeComponent();
+			L.Apply(this);
 			ThemeManager.Attach(this);
-			VersionText.Text = "Version " + AppInfo.VersionText;
+			VersionText.Text = L.F("Version {0}", AppInfo.VersionText);
 
 			Store.Changed += (s, e) => UpdateSaveBar();
 			_toastTimer.Tick += (s, e) => { Toast.Visibility = Visibility.Collapsed; _toastTimer.Stop(); };
@@ -70,7 +71,7 @@ namespace ContextShell.Settings
 				// Show the update right away if the Updates page is open and not busy.
 				if(PageHost.Content is UpdatesPage page && !page.IsBusy)
 					Navigate("updates");
-				ShowToast($"ContextShell {release.Version.ToString(3)} is available. Open Updates to install it.");
+				ShowToast(L.F("ContextShell {0} is available. Open Updates to install it.", release.Version.ToString(3)));
 			}
 			catch
 			{
@@ -108,7 +109,7 @@ namespace ContextShell.Settings
 				SaveError.Visibility = Visibility.Visible;
 				return false;
 			}
-			ShowToast("Saved. Right-click to see your changes.");
+			ShowToast(L.T("Saved. Right-click to see your changes."));
 			(PageHost.Content as IRefreshable)?.Refresh();
 			return true;
 		}
@@ -131,8 +132,8 @@ namespace ContextShell.Settings
 		{
 			if(Store.HasChanges)
 			{
-				var answer = ConfirmDialog.Ask(this, "Save your changes?",
-					"You changed settings that haven't been saved yet.", "Save", "Save", "Don't save", "Cancel");
+				var answer = ConfirmDialog.Ask(this, L.T("Save your changes?"),
+					L.T("You changed settings that haven't been saved yet."), "Save", "Save", "Don't save", "Cancel");
 				if(answer == null || answer == "Cancel" || (answer == "Save" && !SaveChanges()))
 				{
 					e.Cancel = true;

@@ -1,3 +1,4 @@
+using ContextShell.UI;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -44,9 +45,9 @@ namespace ContextShell.Settings.Themes
 			row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
 
 			var labels = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) };
-			labels.Children.Add(new TextBlock { Text = field.Label, TextWrapping = TextWrapping.Wrap });
+			labels.Children.Add(new TextBlock { Text = L.T(field.Label), TextWrapping = TextWrapping.Wrap });
 			if(!string.IsNullOrEmpty(field.Help))
-				labels.Children.Add(new TextBlock { Text = field.Help, Style = S("CaptionText") });
+				labels.Children.Add(new TextBlock { Text = L.T(field.Help), Style = S("CaptionText") });
 			row.Children.Add(labels);
 
 			var host = new ContentControl { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right, Focusable = false };
@@ -57,13 +58,13 @@ namespace ContextShell.Settings.Themes
 			{
 				Style = S("SubtleButton"),
 				Content = new TextBlock { Text = "", Style = S("IconText"), FontSize = 14 },
-				ToolTip = "Reset to default",
+				ToolTip = L.T("Reset to default"),
 				Width = 32,
 				Height = 32,
 				Padding = new Thickness(0),
 				HorizontalAlignment = HorizontalAlignment.Right,
 			};
-			AutomationPropertiesHelper.SetName(reset, "Reset " + field.Label);
+			AutomationPropertiesHelper.SetName(reset, L.F("Reset {0}", L.T(field.Label)));
 			Grid.SetColumn(reset, 2);
 			row.Children.Add(reset);
 
@@ -116,12 +117,12 @@ namespace ContextShell.Settings.Themes
 		private UIElement ChoiceBox((string Value, string Label)[] choices, string raw, Action<string> set)
 		{
 			var box = new ComboBox { MinWidth = 200 };
-			box.Items.Add(new ComboBoxItem { Content = "Default", Tag = null });
+			box.Items.Add(new ComboBoxItem { Content = L.T("Default"), Tag = null });
 			int selected = 0;
 			var normalized = raw?.Trim().Trim('"');
 			for(int i = 0; i < choices.Length; i++)
 			{
-				box.Items.Add(new ComboBoxItem { Content = choices[i].Label, Tag = choices[i].Value });
+				box.Items.Add(new ComboBoxItem { Content = L.T(choices[i].Label), Tag = choices[i].Value });
 				if(normalized != null && string.Equals(normalized, choices[i].Value.Trim('"'), StringComparison.OrdinalIgnoreCase))
 					selected = i + 1;
 				// "view.compact" and "compact" are the same.
@@ -130,7 +131,7 @@ namespace ContextShell.Settings.Themes
 			}
 			if(normalized != null && selected == 0)
 			{
-				box.Items.Add(new ComboBoxItem { Content = "Custom: " + raw, Tag = raw });
+				box.Items.Add(new ComboBoxItem { Content = L.F("Custom: {0}", raw), Tag = raw });
 				selected = box.Items.Count - 1;
 			}
 			box.SelectedIndex = selected;
@@ -168,7 +169,7 @@ namespace ContextShell.Settings.Themes
 			{
 				slider.Value = field.Min;
 				text.Text = "";
-				text.ToolTip = field.AllowsAuto ? "Default. Type auto or a number." : "Default";
+				text.ToolTip = L.T(field.AllowsAuto ? "Default. Type auto or a number." : "Default");
 			}
 
 			bool sync = false;
@@ -218,11 +219,11 @@ namespace ContextShell.Settings.Themes
 
 			var panel = new StackPanel { HorizontalAlignment = HorizontalAlignment.Right };
 			var lightField = new ColorField { Value = light };
-			var darkField = new ColorField("Same as light") { Value = dark };
+			var darkField = new ColorField(L.T("Same as light")) { Value = dark };
 			var darkRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0), HorizontalAlignment = HorizontalAlignment.Right };
-			darkRow.Children.Add(new TextBlock { Text = "Dark mode", Style = S("CaptionText"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) });
+			darkRow.Children.Add(new TextBlock { Text = L.T("Dark mode"), Style = S("CaptionText"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) });
 			darkRow.Children.Add(darkField);
-			var toggle = new CheckBox { Content = "Different color in dark mode", FontSize = 12, MinHeight = 24, IsChecked = split, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 0, 0) };
+			var toggle = new CheckBox { Content = L.T("Different color in dark mode"), FontSize = 12, MinHeight = 24, IsChecked = split, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 0, 0) };
 			darkRow.Visibility = split ? Visibility.Visible : Visibility.Collapsed;
 
 			void Push()
@@ -266,7 +267,7 @@ namespace ContextShell.Settings.Themes
 					.OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToList();
 			var name = raw?.Trim().Trim('"', '\'');
 			var box = new ComboBox { MinWidth = 220 };
-			box.Items.Add(new ComboBoxItem { Content = "Default", Tag = null });
+			box.Items.Add(new ComboBoxItem { Content = L.T("Default"), Tag = null });
 			int selected = 0;
 			foreach(var f in _fonts)
 			{
@@ -277,7 +278,7 @@ namespace ContextShell.Settings.Themes
 			}
 			if(name != null && selected == 0)
 			{
-				box.Items.Add(new ComboBoxItem { Content = name + " (not installed)", Tag = name });
+				box.Items.Add(new ComboBoxItem { Content = L.F("{0} (not installed)", name), Tag = name });
 				selected = box.Items.Count - 1;
 			}
 			box.SelectedIndex = selected;
@@ -317,7 +318,7 @@ namespace ContextShell.Settings.Themes
 				var cell = new StackPanel { Margin = new Thickness(i == 0 ? 0 : 6, 0, 0, 0) };
 				var box = new TextBox { Width = 52, Text = values[i] ?? "", HorizontalContentAlignment = HorizontalAlignment.Center };
 				cell.Children.Add(box);
-				cell.Children.Add(new TextBlock { Text = field.Parts[i], Style = S("CaptionText"), HorizontalAlignment = HorizontalAlignment.Center });
+				cell.Children.Add(new TextBlock { Text = L.T(field.Parts[i]), Style = S("CaptionText"), HorizontalAlignment = HorizontalAlignment.Center });
 				boxes.Add(box);
 				panel.Children.Add(cell);
 			}
@@ -349,7 +350,7 @@ namespace ContextShell.Settings.Themes
 			for(int i = 0; i < field.Parts.Length; i++)
 			{
 				var line = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, i == 0 ? 0 : 6, 0, 0) };
-				line.Children.Add(new TextBlock { Text = field.Parts[i], Style = S("CaptionText"), Width = 72, VerticalAlignment = VerticalAlignment.Center });
+				line.Children.Add(new TextBlock { Text = L.T(field.Parts[i]), Style = S("CaptionText"), Width = 72, VerticalAlignment = VerticalAlignment.Center });
 				var cf = new ColorField { Value = i < parts.Count ? parts[i] : null };
 				fields.Add(cf);
 				line.Children.Add(cf);
@@ -398,14 +399,14 @@ namespace ContextShell.Settings.Themes
 			void AddRow((string Offset, string Color, string Opacity) stop)
 			{
 				var line = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
-				var off = new TextBox { Width = 56, Text = stop.Offset ?? "", ToolTip = "Offset, 0 to 1" };
+				var off = new TextBox { Width = 56, Text = stop.Offset ?? "", ToolTip = L.T("Offset, 0 to 1") };
 				var col = new ColorField { Value = stop.Color, Margin = new Thickness(6, 0, 0, 0) };
-				var op = new TextBox { Width = 56, Text = stop.Opacity ?? "", Margin = new Thickness(6, 0, 0, 0), ToolTip = "Opacity, 0 to 100" };
+				var op = new TextBox { Width = 56, Text = stop.Opacity ?? "", Margin = new Thickness(6, 0, 0, 0), ToolTip = L.T("Opacity, 0 to 100") };
 				var remove = new Button
 				{
 					Style = S("SubtleButton"),
 					Content = new TextBlock { Text = "", Style = S("IconText"), FontSize = 12 },
-					ToolTip = "Remove stop",
+					ToolTip = L.T("Remove stop"),
 					Width = 32,
 					Height = 32,
 					Padding = new Thickness(0),
@@ -432,8 +433,8 @@ namespace ContextShell.Settings.Themes
 			foreach(var s in stops)
 				AddRow(s);
 
-			var header = new TextBlock { Text = "Offset     Color                              Opacity", Style = S("CaptionText"), Margin = new Thickness(0, 0, 0, 4) };
-			var add = new Button { Content = "Add stop", HorizontalAlignment = HorizontalAlignment.Left };
+			var header = new TextBlock { Text = L.T("Offset     Color                              Opacity"), Style = S("CaptionText"), Margin = new Thickness(0, 0, 0, 4) };
+			var add = new Button { Content = L.T("Add stop"), HorizontalAlignment = HorizontalAlignment.Left };
 			add.Click += (s, e) =>
 			{
 				AddRow((entries.Count == 0 ? "0" : "1", "#ffffff", "20"));
@@ -461,7 +462,7 @@ namespace ContextShell.Settings.Themes
 			panel.Children.Add(TextField(raw, set, 260));
 			panel.Children.Add(new TextBlock
 			{
-				Text = "Expression. Edit it as text, or reset to use the controls.",
+				Text = L.T("Expression. Edit it as text, or reset to use the controls."),
 				Style = S("CaptionText"),
 				HorizontalAlignment = HorizontalAlignment.Right,
 			});

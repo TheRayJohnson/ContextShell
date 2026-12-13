@@ -14,10 +14,11 @@ namespace ContextShell.Settings
 		{
 			_release = release;
 			InitializeComponent();
+			L.Apply(this);
 			ThemeManager.Attach(this);
-			TitleText.Text = $"ContextShell {release.Version.ToString(3)} is available";
+			TitleText.Text = L.F("ContextShell {0} is available", release.Version.ToString(3));
 			var summary = UpdateFlow.Summary(release.Notes, 220);
-			BodyText.Text = string.IsNullOrEmpty(summary) ? $"You have {AppInfo.VersionText}." : summary;
+			BodyText.Text = string.IsNullOrEmpty(summary) ? L.F("You have {0}.", AppInfo.VersionText) : summary;
 
 			Loaded += (s, e) =>
 			{
@@ -37,7 +38,7 @@ namespace ContextShell.Settings
 			ErrorText.Visibility = Visibility.Collapsed;
 			Bar.Visibility = Visibility.Visible;
 			Bar.IsIndeterminate = true;
-			BodyText.Text = "Downloading and verifying the installer…";
+			BodyText.Text = L.T("Downloading and verifying the installer…");
 
 			var error = await UpdateFlow.InstallAsync(_release, new Progress<double>(p =>
 			{
@@ -54,7 +55,7 @@ namespace ContextShell.Settings
 			ErrorText.Text = error;
 			ErrorText.Visibility = Visibility.Visible;
 			UpdateButton.IsEnabled = LaterButton.IsEnabled = true;
-			UpdateButton.Content = "Try again";
+			UpdateButton.Content = L.T("Try again");
 		}
 
 		private void Later_Click(object sender, RoutedEventArgs e) => Close();

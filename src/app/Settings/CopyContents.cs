@@ -33,7 +33,7 @@ namespace ContextShell.Settings
 			{
 				if(Directory.Exists(path))
 				{
-					skipped.Add($"{DisplayName(path)} (folder)");
+					skipped.Add(L.F("{0} (folder)", DisplayName(path)));
 					continue;
 				}
 				FileInfo info;
@@ -42,13 +42,13 @@ namespace ContextShell.Settings
 					info = new FileInfo(path);
 					if(!info.Exists)
 					{
-						skipped.Add($"{DisplayName(path)} (not found)");
+						skipped.Add(L.F("{0} (not found)", DisplayName(path)));
 						continue;
 					}
 				}
 				catch(Exception)
 				{
-					skipped.Add($"{DisplayName(path)} (can't be opened)");
+					skipped.Add(L.F("{0} (can't be opened)", DisplayName(path)));
 					continue;
 				}
 				files.Add(info.FullName);
@@ -58,7 +58,7 @@ namespace ContextShell.Settings
 			if(total > MaxTotalBytes)
 			{
 				Tell("Too much to copy",
-					$"The selected files add up to {FormatSize(total)}. Copy contents works with up to {FormatSize(MaxTotalBytes)} at a time.");
+					L.F("The selected files add up to {0}. Copy contents works with up to {1} at a time.", FormatSize(total), FormatSize(MaxTotalBytes)));
 				return 1;
 			}
 
@@ -69,39 +69,39 @@ namespace ContextShell.Settings
 				{
 					var text = ReadText(file);
 					if(text == null)
-						skipped.Add($"{DisplayName(file)} (not a text file)");
+						skipped.Add(L.F("{0} (not a text file)", DisplayName(file)));
 					else
 						texts.Add(new KeyValuePair<string, string>(file, text));
 				}
 				catch(Exception)
 				{
-					skipped.Add($"{DisplayName(file)} (can't be read)");
+					skipped.Add(L.F("{0} (can't be read)", DisplayName(file)));
 				}
 			}
 
 			if(texts.Count == 0)
 			{
 				Tell("Nothing to copy", skipped.Count > 0
-					? "None of the selected items could be copied as text:\n" + List(skipped)
-					: "No files were selected.");
+					? L.T("None of the selected items could be copied as text:") + "\n" + List(skipped)
+					: L.T("No files were selected."));
 				return 1;
 			}
 
 			var clip = Combine(texts);
 			if(clip.Length == 0)
 			{
-				Tell("Nothing to copy", texts.Count == 1 ? "The file is empty." : "The files are empty.");
+				Tell("Nothing to copy", L.T(texts.Count == 1 ? "The file is empty." : "The files are empty."));
 				return 1;
 			}
 
 			if(!SetClipboard(clip))
 			{
-				Tell("Couldn't copy", "Another app is using the clipboard. Try again in a moment.");
+				Tell("Couldn't copy", L.T("Another app is using the clipboard. Try again in a moment."));
 				return 1;
 			}
 
 			if(skipped.Count > 0)
-				Tell($"Copied {texts.Count} {(texts.Count == 1 ? "file" : "files")}", "Skipped:\n" + List(skipped));
+				Tell(L.F(texts.Count == 1 ? "Copied {0} file" : "Copied {0} files", texts.Count), L.T("Skipped:") + "\n" + List(skipped));
 			return 0;
 		}
 
@@ -221,7 +221,7 @@ namespace ContextShell.Settings
 			const int shown = 6;
 			var lines = items.Take(shown).Select(s => "  • " + s);
 			if(items.Count > shown)
-				lines = lines.Concat(new[] { $"  and {items.Count - shown} more" });
+				lines = lines.Concat(new[] { "  " + L.F("and {0} more", items.Count - shown) });
 			return string.Join("\n", lines);
 		}
 
@@ -232,6 +232,6 @@ namespace ContextShell.Settings
 			return $"{Math.Max(1, bytes / 1024)} KB";
 		}
 
-		private static void Tell(string title, string text) => ConfirmDialog.Ask(null, title, text, "OK", "OK");
+		private static void Tell(string title, string text) => ConfirmDialog.Ask(null, L.T(title), text, "OK", "OK");
 	}
 }

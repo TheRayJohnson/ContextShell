@@ -16,9 +16,10 @@ namespace ContextShell.Settings.Pages
 		{
 			_main = main;
 			InitializeComponent();
-			VersionText.Text = $"Version {AppInfo.VersionText} · {AppInfo.OSArchitecture}";
-			Description.Text = AppInfo.Description;
-			FolderText.Text = main.Store.InstallFolder ?? "Not found";
+			L.Apply(this);
+			VersionText.Text = L.F("Version {0} · {1}", AppInfo.VersionText, AppInfo.OSArchitecture);
+			Description.Text = L.T(AppInfo.Description);
+			FolderText.Text = main.Store.InstallFolder ?? L.T("Not found");
 		}
 
 		private void GitHub_Click(object sender, RoutedEventArgs e) => AppInfo.OpenUrl(AppInfo.RepositoryUrl);

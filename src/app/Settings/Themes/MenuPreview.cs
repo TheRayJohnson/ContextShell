@@ -1,3 +1,4 @@
+using ContextShell.UI;
 using System;
 using System.Linq;
 using System.Windows;
@@ -205,18 +206,18 @@ namespace ContextShell.Settings.Themes
 					stack.Children.Add(new Border { Height = sepSize, Margin = sepMargin, Background = new SolidColorBrush(sepColor) });
 			}
 
-			Item("", "Open");
-			Item("", "Open in new window", hover: true);
-			Item("", "Pin to Quick access");
+			Item("", L.T("Open"));
+			Item("", L.T("Open in new window"), hover: true);
+			Item("", L.T("Pin to Quick access"));
 			Sep();
-			Item("", "Cut");
-			Item("", "Copy");
-			Item("", "Paste", disabled: true);
+			Item("", L.T("Cut"));
+			Item("", L.T("Copy"));
+			Item("", L.T("Paste"), disabled: true);
 			Sep();
-			Item("", "Terminal", sub: true);
-			Item("", "File manage", sub: true);
+			Item("", L.T("Terminal"), sub: true);
+			Item("", L.T("File manage"), sub: true);
 			Sep();
-			Item("", "Properties");
+			Item("", L.T("Properties"));
 
 			glass.Children.Add(stack);
 			menu.Child = glass;

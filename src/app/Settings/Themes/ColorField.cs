@@ -26,7 +26,7 @@ namespace ContextShell.Settings.Themes
 
 		public event Action<string> ValueChanged;
 
-		public ColorField(string placeholder = "Default")
+		public ColorField(string placeholder = null)
 		{
 			Orientation = Orientation.Horizontal;
 
@@ -36,7 +36,7 @@ namespace ContextShell.Settings.Themes
 				Padding = new Thickness(0),
 				Width = 32,
 				Height = 32,
-				ToolTip = "Pick a color",
+				ToolTip = L.T("Pick a color"),
 			};
 			var checker = new Border { CornerRadius = new CornerRadius(4), Background = ColorUtil.Checkerboard(ThemeManager.IsDark), Width = 28, Height = 28 };
 			_swatch = new Border
@@ -52,7 +52,7 @@ namespace ContextShell.Settings.Themes
 			swatchButton.Click += (s, e) => _popup.IsOpen = true;
 			Children.Add(swatchButton);
 
-			_text = new TextBox { Width = 132, Margin = new Thickness(6, 0, 0, 0), ToolTip = "Hex color like #1c1c1e, or an expression" };
+			_text = new TextBox { Width = 132, Margin = new Thickness(6, 0, 0, 0), ToolTip = L.T("Hex color like #1c1c1e, or an expression") };
 			_text.LostKeyboardFocus += (s, e) => Commit();
 			_text.KeyDown += (s, e) => { if(e.Key == Key.Enter) Commit(); };
 			Children.Add(_text);
@@ -109,7 +109,7 @@ namespace ContextShell.Settings.Themes
 				wrap.Children.Add(b);
 			}
 
-			var reset = new Button { Content = "Use default", Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
+			var reset = new Button { Content = L.T("Use default"), Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
 			reset.Click += (s, e) => { Set(null); _popup.IsOpen = false; };
 
 			var panel = new StackPanel();

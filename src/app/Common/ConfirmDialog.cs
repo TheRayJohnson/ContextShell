@@ -38,7 +38,7 @@ namespace ContextShell.UI
 			for(int i = 0; i < buttons.Length; i++)
 			{
 				var label = buttons[i];
-				var b = new Button { Content = label, Margin = new Thickness(i == 0 ? 0 : 8, 0, 0, 0), IsDefault = label == accent, IsCancel = i == buttons.Length - 1 };
+				var b = new Button { Content = L.T(label), Margin = new Thickness(i == 0 ? 0 : 8, 0, 0, 0), IsDefault = label == accent, IsCancel = i == buttons.Length - 1 };
 				if(label == accent)
 					b.Style = (Style)FindResource("AccentButton");
 				b.Click += (s, e) => { Result = label; Close(); };

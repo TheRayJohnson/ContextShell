@@ -26,10 +26,11 @@ namespace ContextShell.Setup
 		{
 			_session = session;
 			InitializeComponent();
+			L.Apply(this);
 			ThemeManager.Attach(this);
 
 			var v = session.PackageVersion.ToString(3);
-			WelcomeVersion.Text = "Version " + v;
+			WelcomeVersion.Text = L.F("Version {0}", v);
 			FolderBox.Text = session.InstallFolder;
 			StartMenuBox.IsChecked = session.StartMenuShortcut;
 			DesktopBox.IsChecked = session.DesktopShortcut;
@@ -37,13 +38,13 @@ namespace ContextShell.Setup
 
 			if(session.IsUpgrade)
 			{
-				Title = "ContextShell Setup";
-				WelcomeTitle.Text = "Update ContextShell";
-				WelcomeBody.Text = $"Version {session.InstalledVersion.ToString(3)} is installed. Setup will update it to {v}. Your menu configuration is kept.";
+				Title = L.T("ContextShell Setup");
+				WelcomeTitle.Text = L.T("Update ContextShell");
+				WelcomeBody.Text = L.F("Version {0} is installed. Setup will update it to {1}. Your menu configuration is kept.", session.InstalledVersion.ToString(3), v);
 			}
 			else
 			{
-				WelcomeBody.Text = AppInfo.Description + " Setup will install ContextShell on this PC and add it to File Explorer.";
+				WelcomeBody.Text = L.T(AppInfo.Description) + L.Gap + L.T("Setup will install ContextShell on this PC and add it to File Explorer.");
 			}
 
 			Loaded += (s, e) => Start();
@@ -65,12 +66,12 @@ namespace ContextShell.Setup
 			else if(s.IsNewerInstalled)
 			{
 				ShowError("A newer version is installed",
-					$"ContextShell {s.InstalledVersion.ToString(3)} is already installed. To go back to {s.PackageVersion.ToString(3)}, uninstall it first from Settings > Apps.",
+					L.F("ContextShell {0} is already installed. To go back to {1}, uninstall it first from Settings > Apps.", s.InstalledVersion.ToString(3), s.PackageVersion.ToString(3)),
 					1638, info: true);
 			}
 			else if(s.IsSameVersion && !s.UpdateMode && !s.Passive)
 			{
-				MaintenanceTitle.Text = $"ContextShell {s.InstalledVersion.ToString(3)} is installed";
+				MaintenanceTitle.Text = L.F("ContextShell {0} is installed", s.InstalledVersion.ToString(3));
 				ShowPage(Page.Maintenance);
 			}
 			else if(s.IsSameVersion)
@@ -102,32 +103,32 @@ namespace ContextShell.Setup
 			switch(page)
 			{
 				case Page.Welcome:
-					SecondaryButton.Content = "Cancel";
-					PrimaryText.Text = _session.IsUpgrade ? "Update" : "Continue";
+					SecondaryButton.Content = L.T("Cancel");
+					PrimaryText.Text = L.T(_session.IsUpgrade ? "Update" : "Continue");
 					PrimaryArrow.Visibility = _session.IsUpgrade ? Visibility.Collapsed : Visibility.Visible;
 					break;
 				case Page.Options:
-					SecondaryButton.Content = "Back";
-					PrimaryText.Text = "Install";
+					SecondaryButton.Content = L.T("Back");
+					PrimaryText.Text = L.T("Install");
 					ValidateFolder();
 					FolderBox.Focus();
 					break;
 				case Page.Progress:
-					SecondaryButton.Content = "Cancel";
+					SecondaryButton.Content = L.T("Cancel");
 					PrimaryButton.Visibility = Visibility.Collapsed;
 					break;
 				case Page.Finish:
 					SecondaryButton.Visibility = _rebootRequired ? Visibility.Visible : Visibility.Collapsed;
-					SecondaryButton.Content = "Restart later";
-					PrimaryText.Text = _rebootRequired ? "Restart now" : "Close";
+					SecondaryButton.Content = L.T("Restart later");
+					PrimaryText.Text = L.T(_rebootRequired ? "Restart now" : "Close");
 					break;
 				case Page.Maintenance:
 					SecondaryButton.Visibility = Visibility.Collapsed;
-					PrimaryText.Text = "Close";
+					PrimaryText.Text = L.T("Close");
 					break;
 				case Page.Error:
 					SecondaryButton.Visibility = Visibility.Collapsed;
-					PrimaryText.Text = "Close";
+					PrimaryText.Text = L.T("Close");
 					break;
 			}
 		}
@@ -199,7 +200,7 @@ namespace ContextShell.Setup
 
 		private void Browse_Click(object sender, RoutedEventArgs e)
 		{
-			var picked = FolderPicker.Show(this, "Choose where to install ContextShell", FolderBox.Text);
+			var picked = FolderPicker.Show(this, L.T("Choose where to install ContextShell"), FolderBox.Text);
 			if(picked == null)
 				return;
 			// Picking a parent folder like "D:\Apps" installs into "D:\Apps\ContextShell".
@@ -231,12 +232,12 @@ namespace ContextShell.Setup
 			_running = true;
 			switch(op)
 			{
-				case MsiOperation.Install: ProgressTitle.Text = "Installing ContextShell…"; break;
-				case MsiOperation.Upgrade: ProgressTitle.Text = "Updating ContextShell…"; break;
-				case MsiOperation.Repair: ProgressTitle.Text = "Repairing ContextShell…"; break;
-				case MsiOperation.Uninstall: ProgressTitle.Text = "Removing ContextShell…"; break;
+				case MsiOperation.Install: ProgressTitle.Text = L.T("Installing ContextShell…"); break;
+				case MsiOperation.Upgrade: ProgressTitle.Text = L.T("Updating ContextShell…"); break;
+				case MsiOperation.Repair: ProgressTitle.Text = L.T("Repairing ContextShell…"); break;
+				case MsiOperation.Uninstall: ProgressTitle.Text = L.T("Removing ContextShell…"); break;
 			}
-			ProgressStatus.Text = "Preparing…";
+			ProgressStatus.Text = L.T("Preparing…");
 			Bar.IsIndeterminate = true;
 			ProgressPercent.Text = "";
 			ShowPage(Page.Progress);
@@ -295,25 +296,25 @@ namespace ContextShell.Setup
 				switch(_operation)
 				{
 					case MsiOperation.Install:
-						FinishTitle.Text = "ContextShell is installed";
-						FinishBody.Text = "Right-click any file, folder or the desktop to see your new menu. Use ContextShell Settings to pick a theme and choose what the menu shows.";
+						FinishTitle.Text = L.T("ContextShell is installed");
+						FinishBody.Text = L.T("Right-click any file, folder or the desktop to see your new menu. Use ContextShell Settings to pick a theme and choose what the menu shows.");
 						break;
 					case MsiOperation.Upgrade:
-						FinishTitle.Text = "ContextShell is up to date";
-						FinishBody.Text = $"Version {_session.PackageVersion.ToString(3)} is installed and your configuration was kept.";
+						FinishTitle.Text = L.T("ContextShell is up to date");
+						FinishBody.Text = L.F("Version {0} is installed and your configuration was kept.", _session.PackageVersion.ToString(3));
 						break;
 					case MsiOperation.Repair:
-						FinishTitle.Text = "Repair complete";
-						FinishBody.Text = "ContextShell's files were restored and it was added to File Explorer again.";
+						FinishTitle.Text = L.T("Repair complete");
+						FinishBody.Text = L.T("ContextShell's files were restored and it was added to File Explorer again.");
 						break;
 					case MsiOperation.Uninstall:
-						FinishTitle.Text = "ContextShell was removed";
-						FinishBody.Text = "Your right-click menu is back to the Windows default. Thanks for trying ContextShell.";
+						FinishTitle.Text = L.T("ContextShell was removed");
+						FinishBody.Text = L.T("Your right-click menu is back to the Windows default. Thanks for trying ContextShell.");
 						LaunchBox.Visibility = Visibility.Collapsed;
 						break;
 				}
 				if(_rebootRequired)
-					FinishBody.Text += " Restart your PC to finish.";
+					FinishBody.Text += L.Gap + L.T("Restart your PC to finish.");
 				if(_session.Passive || _session.UpdateMode && !_rebootRequired && _operation != MsiOperation.Uninstall)
 				{
 					// Unattended runs close by themselves; updates reopen Settings where the user started.
@@ -337,9 +338,9 @@ namespace ContextShell.Setup
 		private void ShowError(string title, string body, int code, bool info = false)
 		{
 			ExitCode = code;
-			ErrorTitle.Text = title;
-			ErrorBody.Text = body;
-			ErrorCode.Text = info ? "" : $"Error code {code}";
+			ErrorTitle.Text = L.T(title);
+			ErrorBody.Text = L.T(body);
+			ErrorCode.Text = info ? "" : L.F("Error code {0}", code);
 			ErrorCode.Visibility = info ? Visibility.Collapsed : Visibility.Visible;
 			LogLink.Visibility = !info && System.IO.File.Exists(_session.LogPath) ? Visibility.Visible : Visibility.Collapsed;
 			ErrorGlyph.Text = info ? "\uE946" : "\uE783";
@@ -371,7 +372,7 @@ namespace ContextShell.Setup
 			if(answer == MsiEngine.IDYES && _running)
 			{
 				_engine.CancelRequested = true;
-				ProgressStatus.Text = "Cancelling and undoing changes…";
+				ProgressStatus.Text = L.T("Cancelling and undoing changes…");
 				SecondaryButton.IsEnabled = false;
 			}
 		}
@@ -409,15 +410,15 @@ namespace ContextShell.Setup
 			var tcs = new TaskCompletionSource<int>();
 			_dialog = tcs;
 
-			DialogTitle.Text = title;
-			DialogText.Text = text;
+			DialogTitle.Text = L.T(title);
+			DialogText.Text = L.T(text);
 			DialogButtons.Children.Clear();
 			for(int i = 0; i < buttons.Length; i++)
 			{
 				var b = buttons[i];
 				var button = new Button
 				{
-					Content = b.Label,
+					Content = L.T(b.Label),
 					Margin = new Thickness(i == 0 ? 0 : 8, 0, 0, 0),
 					MinWidth = 96,
 					IsDefault = b.Accent,
@@ -445,8 +446,8 @@ namespace ContextShell.Setup
 				case "welcome": ShowPage(Page.Welcome); break;
 				case "options": ShowPage(Page.Options); break;
 				case "progress":
-					ProgressTitle.Text = "Installing ContextShell…";
-					ProgressStatus.Text = "Copying files…";
+					ProgressTitle.Text = L.T("Installing ContextShell…");
+					ProgressStatus.Text = L.T("Copying files…");
 					Bar.IsIndeterminate = false;
 					Bar.Value = 0.62;
 					ProgressPercent.Text = "62%";
@@ -462,7 +463,7 @@ namespace ContextShell.Setup
 					OnFinishedPreview();
 					break;
 				case "maintenance":
-					MaintenanceTitle.Text = $"ContextShell {_session.PackageVersion.ToString(3)} is installed";
+					MaintenanceTitle.Text = L.F("ContextShell {0} is installed", _session.PackageVersion.ToString(3));
 					ShowPage(Page.Maintenance);
 					break;
 				case "error":
@@ -474,8 +475,8 @@ namespace ContextShell.Setup
 
 		private void OnFinishedPreview()
 		{
-			FinishTitle.Text = "ContextShell is installed";
-			FinishBody.Text = "Right-click any file, folder or the desktop to see your new menu. Use ContextShell Settings to pick a theme and choose what the menu shows.";
+			FinishTitle.Text = L.T("ContextShell is installed");
+			FinishBody.Text = L.T("Right-click any file, folder or the desktop to see your new menu. Use ContextShell Settings to pick a theme and choose what the menu shows.");
 			ShowPage(Page.Finish);
 		}
 	}

@@ -165,23 +165,23 @@ MSI properties:
 		public static string ValidateFolder(string folder)
 		{
 			if(string.IsNullOrWhiteSpace(folder))
-				return "Choose a folder.";
+				return L.T("Choose a folder.");
 			try
 			{
 				if(!Path.IsPathRooted(folder) || folder.StartsWith(@"\\"))
-					return "Use a folder on a local drive, like C:\\Program Files\\ContextShell.";
+					return L.T("Use a folder on a local drive, like C:\\Program Files\\ContextShell.");
 				if(folder.IndexOfAny(Path.GetInvalidPathChars()) >= 0)
-					return "The folder name contains characters Windows doesn't allow.";
+					return L.T("The folder name contains characters Windows doesn't allow.");
 				var root = Path.GetPathRoot(Path.GetFullPath(folder));
 				var drive = new DriveInfo(root);
 				if(!drive.IsReady)
-					return $"Drive {root} isn't available.";
+					return L.F("Drive {0} isn't available.", root);
 				if(drive.DriveType != DriveType.Fixed)
-					return "Install to a fixed local drive, not a network, removable or optical drive.";
+					return L.T("Install to a fixed local drive, not a network, removable or optical drive.");
 			}
 			catch
 			{
-				return "That isn't a valid folder.";
+				return L.T("That isn't a valid folder.");
 			}
 			return null;
 		}

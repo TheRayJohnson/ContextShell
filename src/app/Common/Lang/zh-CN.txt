@@ -1,0 +1,409 @@
+# Simplified Chinese. One string per line: English, a tab, the translation. {0}, {1} are filled in by the app.
+# Translation by github.com/zhou2252022694-del (issue #5).
+ContextShell Settings	ContextShell 设置
+Appearance	外观
+Menu	菜单
+Updates	更新
+About	关于
+You have unsaved changes.	你有未保存的更改。
+Discard	放弃
+ContextShell's files are in Program Files, so Windows asks for administrator permission.	ContextShell 的文件位于 Program Files 中，因此 Windows 会请求管理员权限。
+Save changes	保存更改
+ContextShell {0} is available. Open Updates to install it.	ContextShell {0} 已发布。打开“更新”即可安装。
+Saved. Right-click to see your changes.	已保存。右键单击即可查看更改效果。
+Save your changes?	要保存更改吗？
+You changed settings that haven't been saved yet.	你更改了尚未保存的设置。
+Save	保存
+Don't save	不保存
+Cancel	取消
+Off	关
+On	开
+A lightweight, fully customizable right-click menu for Windows File Explorer.	一款轻量、完全可自定义的 Windows 文件资源管理器右键菜单。
+Pick how your right-click menu looks. Themes marked Light & dark follow the Windows app mode.	选择右键菜单的外观。标有“浅色和深色”的主题会跟随 Windows 应用模式。
+Themes	主题
+Preview light	预览浅色
+Preview dark	预览深色
+Windows	Windows
+Liquid Glass	液态玻璃
+Dark	深色
+Light	浅色
+Acrylic	亚克力
+Classic glass	经典玻璃
+ContextShell's config files weren't found. Reinstall ContextShell to fix this.	找不到 ContextShell 的配置文件。请重新安装 ContextShell 以修复此问题。
+In use	使用中
+Light & dark	浅色和深色
+Custom	自定义
+Use	使用
+Customize	自定义
+Edit	编辑
+Delete theme	删除主题
+New theme	新建主题
+Start from the Windows theme	从 Windows 主题开始
+Choose what your right-click menu shows and how it behaves.	选择右键菜单显示的内容及其行为方式。
+Sections	分区
+Behavior	行为
+Submenu delay	子菜单延迟
+How long to hover before a submenu opens.	悬停多久后打开子菜单。
+Same-name items from other apps	其他应用的同名菜单项
+Some apps, such as FastCopy, add their own Copy, Paste or Delete next to the Windows ones. Choose which to show.	某些应用（例如 FastCopy）会在 Windows 自带的复制、粘贴或删除旁边添加自己的同名菜单项。请选择要显示哪些。
+Tooltips	工具提示
+Show descriptions when you hover over items that have one.	悬停在带有说明的菜单项上时显示说明。
+File Explorer	文件资源管理器
+ContextShell in File Explorer	在文件资源管理器中使用 ContextShell
+Restart File Explorer	重启文件资源管理器
+Only needed if the menu looks stuck. Open Explorer windows will close.	仅在菜单看起来卡住时才需要。已打开的资源管理器窗口将关闭。
+Restart	重启
+On. ContextShell draws the right-click menu.	已开启。由 ContextShell 绘制右键菜单。
+Off. File Explorer uses the standard Windows menu.	已关闭。文件资源管理器使用 Windows 标准菜单。
+Turn off	关闭
+Turn on	开启
+File Explorer restarted.	文件资源管理器已重启。
+Tidy up Windows items	整理 Windows 菜单项
+Groups Pin/Unpin and rarely used items into submenus and hides a few you rarely need.	将“固定/取消固定”和不常用的菜单项归入子菜单，并隐藏少数很少用到的项。
+Eject under More options	将“弹出”放入“更多选项”
+Moves Eject for USB, DVD and mounted disk image drives into More options. Off keeps it at the top of the menu.	将 USB、DVD 和已装载磁盘映像驱动器的“弹出”移入“更多选项”。关闭则保留在菜单顶部。
+File manage	文件管理
+Copy path, change extension, take ownership, register DLLs and more.	复制路径、更改扩展名、取得所有权、注册 DLL 等。
+Terminal	终端
+Open Command Prompt, PowerShell or Windows Terminal here, as user or admin.	在此处打开命令提示符、PowerShell 或 Windows 终端（以普通用户或管理员身份）。
+Develop	开发
+Open the folder or file in your code editor, and developer tools.	在代码编辑器中打开文件夹或文件，以及开发人员工具。
+Go To	转到
+Jump to common folders and Windows settings pages.	跳转到常用文件夹和 Windows 设置页面。
+Taskbar menu	任务栏菜单
+Adds apps, window tools and ContextShell shortcuts to the taskbar right-click menu.	向任务栏右键菜单添加应用、窗口工具和 ContextShell 快捷方式。
+Show both	两者都显示
+Windows only	仅 Windows
+Other app only	仅其他应用
+Instant	立即
+Fast	快
+Normal	正常
+Relaxed	慢
+Back to Appearance	返回“外观”
+Edit theme	编辑主题
+Save and use	保存并使用
+Name	名称
+Saved as imports\themes\<name>.nss	保存为 imports\themes\<name>.nss
+Description	说明
+Preview	预览
+The preview is close to the real menu. Blur and acrylic are drawn by Windows, so right-click in Explorer after saving to see the exact look.	预览与实际菜单接近。模糊和亚克力效果由 Windows 绘制，保存后在资源管理器中右键单击即可查看确切效果。
+Customize {0}	自定义 {0}
+Edit {0}	编辑 {0}
+Built-in themes aren't changed. Your version is saved as a new theme.	内置主题不会被修改。你的版本将保存为新主题。
+Every option from the theme docs. Leave an option on Default to use the base style.	主题文档中的全部选项。将选项保留为“默认”即使用基础样式。
+General	常规
+Background	背景
+Give the theme a name.	请为主题命名。
+That name is used by a built-in theme.	该名称已被内置主题使用。
+A theme with this name already exists.	已存在同名主题。
+Base style	基础样式
+The built-in style every other option starts from.	其他所有选项所基于的内置样式。
+Auto	自动
+Modern	现代
+Classic	经典
+White	白色
+Black	黑色
+Density	密度
+Row height of menu items.	菜单项的行高。
+Compact	紧凑
+Small	小
+Medium	中
+Large	大
+Wide	宽
+Color mode	颜色模式
+Auto follows the Windows app mode.	“自动”会跟随 Windows 应用模式。
+Follow Windows	跟随 Windows
+Windows default	Windows 默认
+Always dark	始终深色
+Always light	始终浅色
+Color	颜色
+Opacity	不透明度
+100 is solid. Lower values let the effect show through.	100 为不透明。数值越低，效果透出越多。
+Effect	效果
+Transparency effects must be on in Windows Settings for blur, acrylic and mica.	模糊、亚克力和云母效果需要在 Windows 设置中开启透明效果。
+None (solid)	无（纯色）
+Transparent	透明
+Blur	模糊
+Mica	云母
+Mica alt (tabbed)	云母 Alt（选项卡式）
+Effect tint	效果色调
+Tint of the blur or acrylic effect.	模糊或亚克力效果的色调。
+Gradient overlay	渐变叠加
+Linear gradient	线性渐变
+Start and end points in percent of the menu. 0, 0, 0, 100 runs top to bottom.	起点和终点以菜单尺寸的百分比表示。0, 0, 0, 100 表示自上而下。
+Radial gradient	径向渐变
+Center, radius and focal point in percent. Use either linear or radial.	中心、半径和焦点以百分比表示。线性与径向二选一。
+Gradient stops	渐变色标
+Each stop has an offset (0 to 1), a color and an opacity (0 to 100).	每个色标包含偏移量（0 到 1）、颜色和不透明度（0 到 100）。
+Items	菜单项
+Opacity of item backgrounds.	菜单项背景的不透明度。
+Corner radius	圆角半径
+Icon column	图标列
+Space reserved for icons and check marks.	为图标和复选标记预留的空间。
+Hide	隐藏
+Show	显示
+Ignore	忽略
+Text	文本
+Border	边框
+Padding	内边距
+Margin	外边距
+Show border	显示边框
+Width	宽度
+Space between the border and the items.	边框与菜单项之间的间距。
+Shadow	阴影
+Show shadow	显示阴影
+Size	大小
+Offset	偏移
+Font	字体
+Weight	字重
+Thin	极细
+Extra light	特细
+Regular	常规
+Semibold	半粗
+Bold	粗体
+Extra bold	特粗
+Italic	斜体
+Separators	分隔线
+Thickness	粗细
+Symbols	符号
+All symbols	所有符号
+Submenu arrow	子菜单箭头
+Check mark	复选标记
+Bullet	项目符号
+Icons	图标
+Show icons	显示图标
+Glyph colors	字形颜色
+Primary	主要
+Secondary	次要
+Accent	强调色
+Icon size	图标大小
+Gap	间距
+Space between the icon and the text.	图标与文本之间的间距。
+Glyph font	字形字体
+Font used for built-in glyph icons.	内置字形图标所用的字体。
+Scale with DPI	随 DPI 缩放
+Check marks	复选标记
+Check mark only	仅复选标记
+Icon only	仅图标
+Icon and check mark	图标和复选标记
+Layout	布局
+Right-to-left	从右到左
+For Arabic, Hebrew and other right-to-left languages.	适用于阿拉伯语、希伯来语等从右到左书写的语言。
+Submenu offset	子菜单偏移
+Shifts submenus horizontally.	水平移动子菜单。
+Left	左
+Right	右
+Top	上
+Bottom	下
+Default	默认
+Reset to default	重置为默认值
+Reset	重置
+Default. Type auto or a number.	默认。输入 auto 或数字。
+Same as light	与浅色相同
+Dark mode	深色模式
+Different color in dark mode	在深色模式下使用不同颜色
+Offset, 0 to 1	偏移量，0 到 1
+Opacity, 0 to 100	不透明度，0 到 100
+Remove stop	删除色标
+Offset     Color                              Opacity	偏移量     颜色                              不透明度
+Add stop	添加色标
+Expression. Edit it as text, or reset to use the controls.	表达式。可作为文本编辑，或重置后使用控件。
+Pick a color	选择颜色
+Hex color like #1c1c1e, or an expression	十六进制颜色（如 #1c1c1e）或表达式
+Use default	使用默认值
+Open	打开
+Open in new window	在新窗口中打开
+Pin to Quick access	固定到快速访问
+Cut	剪切
+Copy	复制
+Paste	粘贴
+Properties	属性
+Check for updates	检查更新
+Skip this version	跳过此版本
+Full release notes	完整发行说明
+Preferences	偏好设置
+Check for updates automatically	自动检查更新
+When you sign in, and when you open Settings if the last check was a few hours ago. ContextShell only asks GitHub for the latest release; nothing about you or your PC is sent.	在你登录时，以及打开“设置”且距上次检查已过数小时时检查。ContextShell 只会向 GitHub 查询最新发行版；不会发送任何有关你或你的电脑的信息。
+You have ContextShell {0}.	你当前的版本是 ContextShell {0}。
+Checking for updates…	正在检查更新…
+Asking GitHub for the latest release.	正在向 GitHub 查询最新发行版。
+You're up to date	已是最新版本
+ContextShell {0} is the latest version.	ContextShell {0} 是最新版本。
+Check again	再次检查
+Couldn't check for updates	无法检查更新
+Check your internet connection and try again.	请检查网络连接后重试。
+Try again	重试
+What's in {0}	{0} 的更新内容
+ContextShell {0} is available	ContextShell {0} 已发布
+You have {0}. The update keeps your themes and menu settings.	你当前的版本是 {0}。更新会保留你的主题和菜单设置。
+Download and install	下载并安装
+Downloading ContextShell {0}…	正在下载 ContextShell {0}…
+The installer is checked against the release's SHA-256 checksum before it runs.	安装程序在运行前会与发行版的 SHA-256 校验和进行核对。
+The update didn't install	更新未能安装
+Update skipped	已跳过更新
+You won't be reminded about {0}. Newer versions will still show up.	将不再提醒 {0}。更新的版本仍会显示。
+ContextShell update	ContextShell 更新
+Later	稍后
+Update now	立即更新
+You have {0}.	你当前的版本是 {0}。
+Downloading and verifying the installer…	正在下载并验证安装程序…
+Download cancelled.	下载已取消。
+Couldn't download the update.	无法下载更新。
+The update needs administrator permission to install.	更新需要管理员权限才能安装。
+Couldn't start the installer.	无法启动安装程序。
+This release has no installer for {0} Windows.	此发行版没有适用于 {0} 版 Windows 的安装程序。
+This release has no SHA256SUMS.txt, so the download can't be verified.	此发行版没有 SHA256SUMS.txt，因此无法验证下载内容。
+SHA256SUMS.txt has no entry for {0}.	SHA256SUMS.txt 中没有 {0} 的条目。
+The downloaded installer failed its checksum check and was deleted.	下载的安装程序未通过校验和检查，已被删除。
+GitHub	GitHub
+Report a problem	报告问题
+Release notes	发行说明
+Config docs	配置文档
+MIT License	MIT 许可证
+Advanced	高级
+Config folder	配置文件夹
+Open folder	打开文件夹
+Edit shell.nss	编辑 shell.nss
+For custom items and anything Settings doesn't cover. Opens Notepad as administrator.	用于自定义菜单项以及“设置”未涵盖的内容。以管理员身份打开记事本。
+Classic manager	经典管理器
+The original shell.exe window for registering and unregistering.	原始的 shell.exe 窗口，用于注册和取消注册。
+Based on Nilesoft Shell by Nilesoft Ltd. Uses plutovg, plutosvg and Microsoft Detours. MIT License.	基于 Nilesoft Ltd. 的 Nilesoft Shell。使用 plutovg、plutosvg 和 Microsoft Detours。MIT 许可证。
+Version {0} · {1}	版本 {0} · {1}
+Not found	未找到
+ContextShell Setup	ContextShell 安装程序
+Install ContextShell	安装 ContextShell
+Themes that follow Windows light and dark mode	跟随 Windows 浅色和深色模式的主题
+Add, hide or move any right-click menu item	添加、隐藏或移动任意右键菜单项
+Lightweight: no services, no ads, no plugin store	轻量：无服务、无广告、无插件商店
+Install options	安装选项
+You can change these later in ContextShell Settings.	稍后可在 ContextShell 设置中更改这些选项。
+Install location	安装位置
+Browse…	浏览…
+Needs about 6 MB of disk space.	需要约 6 MB 磁盘空间。
+Shortcuts	快捷方式
+Add ContextShell to the Start menu	将 ContextShell 添加到“开始”菜单
+Create a desktop shortcut	创建桌面快捷方式
+Asks GitHub whether a newer release exists each time you sign in. Nothing about you or your PC is sent.	每次登录时向 GitHub 查询是否有新发行版。不会发送任何有关你或你的电脑的信息。
+Installing ContextShell…	正在安装 ContextShell…
+Preparing…	正在准备…
+ContextShell is installed	ContextShell 已安装
+Open ContextShell Settings	打开 ContextShell 设置
+What would you like to do?	你想做什么？
+Repair	修复
+Restore missing files and add ContextShell to File Explorer again. Your config files are kept.	还原缺失的文件，并将 ContextShell 重新添加到文件资源管理器。你的配置文件会被保留。
+Uninstall	卸载
+Remove ContextShell and restore the standard Windows right-click menu.	删除 ContextShell 并恢复 Windows 标准右键菜单。
+Setup couldn't finish	安装程序未能完成
+Open the setup log	打开安装日志
+Continue	继续
+Update ContextShell	更新 ContextShell
+Version {0} is installed. Setup will update it to {1}. Your menu configuration is kept.	已安装版本 {0}。安装程序将更新到 {1}。你的菜单配置会被保留。
+Setup will install ContextShell on this PC and add it to File Explorer.	安装程序将在此电脑上安装 ContextShell 并将其添加到文件资源管理器。
+ContextShell isn't installed	ContextShell 未安装
+There's nothing to remove.	没有可删除的内容。
+There's nothing to repair. Run setup without /repair to install it.	没有可修复的内容。不带 /repair 参数运行安装程序即可安装。
+A newer version is installed	已安装更新的版本
+ContextShell {0} is already installed. To go back to {1}, uninstall it first from Settings > Apps.	ContextShell {0} 已安装。如需回退到 {1}，请先在“设置 > 应用”中卸载。
+ContextShell {0} is installed	ContextShell {0} 已安装
+Update	更新
+Back	返回
+Install	安装
+Restart later	稍后重启
+Restart now	立即重启
+Close	关闭
+Choose where to install ContextShell	选择 ContextShell 的安装位置
+Uninstall ContextShell?	要卸载 ContextShell 吗？
+Your right-click menu goes back to the Windows default. File Explorer restarts for a moment.	右键菜单将恢复为 Windows 默认菜单。文件资源管理器会短暂重启。
+Updating ContextShell…	正在更新 ContextShell…
+Repairing ContextShell…	正在修复 ContextShell…
+Removing ContextShell…	正在删除 ContextShell…
+Setup is damaged	安装程序已损坏
+This setup file doesn't contain the ContextShell package. Download it again from GitHub.	此安装文件不包含 ContextShell 程序包。请从 GitHub 重新下载。
+Right-click any file, folder or the desktop to see your new menu. Use ContextShell Settings to pick a theme and choose what the menu shows.	右键单击任意文件、文件夹或桌面即可查看新菜单。使用 ContextShell 设置选择主题并决定菜单显示的内容。
+ContextShell is up to date	ContextShell 已是最新版本
+Version {0} is installed and your configuration was kept.	版本 {0} 已安装，你的配置已被保留。
+Repair complete	修复完成
+ContextShell's files were restored and it was added to File Explorer again.	ContextShell 的文件已还原，并已重新添加到文件资源管理器。
+ContextShell was removed	ContextShell 已删除
+Your right-click menu is back to the Windows default. Thanks for trying ContextShell.	右键菜单已恢复为 Windows 默认菜单。感谢试用 ContextShell。
+Restart your PC to finish.	请重启电脑以完成。
+Setup was cancelled	安装已取消
+No changes were made to your PC.	未对你的电脑做任何更改。
+Error code {0}	错误代码 {0}
+Cancel setup?	要取消安装吗？
+Setup will stop and undo the changes it has made so far.	安装程序将停止并撤销已做的更改。
+Cancel setup	取消安装
+Keep going	继续安装
+Cancelling and undoing changes…	正在取消并撤销更改…
+Setup needs your attention	安装程序需要你确认
+OK	确定
+Retry	重试
+Abort	中止
+Yes	是
+No	否
+Copying files…	正在复制文件…
+Choose a folder.	请选择文件夹。
+Use a folder on a local drive, like C:\Program Files\ContextShell.	请使用本地驱动器上的文件夹，例如 C:\Program Files\ContextShell。
+The folder name contains characters Windows doesn't allow.	文件夹名称包含 Windows 不允许的字符。
+Drive {0} isn't available.	驱动器 {0} 不可用。
+Install to a fixed local drive, not a network, removable or optical drive.	请安装到固定本地驱动器，不要安装到网络、可移动或光盘驱动器。
+That isn't a valid folder.	这不是有效的文件夹。
+Checking your system…	正在检查你的系统…
+Preparing the update…	正在准备更新…
+Starting…	正在启动…
+Removing the previous version…	正在删除旧版本…
+Removing files…	正在删除文件…
+Cleaning up the registry…	正在清理注册表…
+Removing shortcuts…	正在删除快捷方式…
+Creating shortcuts…	正在创建快捷方式…
+Writing settings…	正在写入设置…
+Registering ContextShell…	正在注册 ContextShell…
+Finishing…	正在完成…
+Adding ContextShell to File Explorer…	正在将 ContextShell 添加到文件资源管理器…
+Removing ContextShell from File Explorer…	正在从文件资源管理器中删除 ContextShell…
+Rolling back changes…	正在回滚更改…
+Completed successfully.	已成功完成。
+Setup was cancelled. No changes were made.	安装已取消。未做任何更改。
+Another installation is already running. Wait for it to finish, then try again.	另一个安装正在运行。请等待其完成后重试。
+This installer doesn't support your version of Windows. Download the installer for your PC's architecture (x64, ARM64 or x86).	此安装程序不支持你的 Windows 版本。请下载适用于你的电脑架构（x64、ARM64 或 x86）的安装程序。
+Another version of ContextShell is already installed. Uninstall it from Settings > Apps, then try again.	已安装另一个版本的 ContextShell。请在“设置 > 应用”中卸载后重试。
+ContextShell isn't installed.	ContextShell 未安装。
+Windows Installer couldn't open the installation package. Download the installer again.	Windows Installer 无法打开安装包。请重新下载安装程序。
+A system policy prevents this installation. Ask your administrator.	系统策略阻止了此安装。请联系管理员。
+You need administrator rights to install ContextShell.	安装 ContextShell 需要管理员权限。
+There isn't enough disk space on the selected drive.	所选驱动器的磁盘空间不足。
+Windows Installer reported an error and rolled back the changes. The setup log has the details.	Windows Installer 报告错误并已回滚更改。详细信息请查看安装日志。
+Copy contents	复制内容
+{0} (folder)	{0}（文件夹）
+{0} (not found)	{0}（未找到）
+{0} (can't be opened)	{0}（无法打开）
+Too much to copy	要复制的内容太多
+The selected files add up to {0}. Copy contents works with up to {1} at a time.	所选文件总计 {0}。“复制内容”一次最多可处理 {1}。
+{0} (not a text file)	{0}（不是文本文件）
+{0} (can't be read)	{0}（无法读取）
+Nothing to copy	没有可复制的内容
+None of the selected items could be copied as text:	所选项目均无法作为文本复制：
+No files were selected.	未选择任何文件。
+The file is empty.	文件为空。
+The files are empty.	文件为空。
+Couldn't copy	无法复制
+Another app is using the clipboard. Try again in a moment.	另一个应用正在使用剪贴板。请稍后重试。
+Skipped:	已跳过：
+and {0} more	以及另外 {0} 个
+Only .nss files inside the ContextShell folder can be changed.	只能更改 ContextShell 文件夹内的 .nss 文件。
+Couldn't save the changes.	无法保存更改。
+Changes weren't saved because administrator permission was declined.	由于管理员权限被拒绝，更改未保存。
+The target folder isn't the ContextShell install folder.	目标文件夹不是 ContextShell 的安装文件夹。
+Refused to write outside the ContextShell folder.	拒绝写入 ContextShell 文件夹之外的位置。
+Refused to delete outside the ContextShell folder.	拒绝删除 ContextShell 文件夹之外的内容。
+Administrator permission was declined.	管理员权限被拒绝。
+Version {0}	版本 {0}
+Reset {0}	重置{0}
+{0} (hover)	{0}（悬停）
+{0} (disabled)	{0}（禁用）
+{0} (disabled, hover)	{0}（禁用，悬停）
+{0} (not installed)	{0}（未安装）
+Custom: {0}	自定义：{0}
+Last checked {0}	上次检查：{0}
+Copied {0} file	已复制 {0} 个文件
+Copied {0} files	已复制 {0} 个文件

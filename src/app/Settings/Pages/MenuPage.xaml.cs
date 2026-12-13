@@ -18,10 +18,11 @@ namespace ContextShell.Settings.Pages
 		{
 			_main = main;
 			InitializeComponent();
+			L.Apply(this);
 			foreach(var d in ShellConfig.Delays)
-				DelayBox.Items.Add(new ComboBoxItem { Content = d.Label, Tag = d.Value });
+				DelayBox.Items.Add(new ComboBoxItem { Content = L.T(d.Label), Tag = d.Value });
 			foreach(var l in ShellConfig.Lookalikes)
-				LookalikeBox.Items.Add(new ComboBoxItem { Content = l.Label, Tag = l.Value });
+				LookalikeBox.Items.Add(new ComboBoxItem { Content = L.T(l.Label), Tag = l.Value });
 			Refresh();
 		}
 
@@ -35,8 +36,8 @@ namespace ContextShell.Settings.Pages
 			{
 				var toggle = new CheckBox { Style = (Style)FindResource("ToggleSwitch"), IsChecked = shell.IsSectionOn(section.File) };
 				var text = new StackPanel();
-				text.Children.Add(new TextBlock { Text = section.Title });
-				text.Children.Add(new TextBlock { Text = section.Description, Style = (Style)FindResource("CaptionText") });
+				text.Children.Add(new TextBlock { Text = L.T(section.Title) });
+				text.Children.Add(new TextBlock { Text = L.T(section.Description), Style = (Style)FindResource("CaptionText") });
 				toggle.Content = text;
 				var file = section.File;
 				toggle.Checked += (s, e) => { if(!_loading) shell.SetSection(file, true); };
@@ -59,9 +60,9 @@ namespace ContextShell.Settings.Pages
 
 			bool registered = IsRegistered();
 			RegisteredText.Text = registered
-				? "On. ContextShell draws the right-click menu."
-				: "Off. File Explorer uses the standard Windows menu.";
-			RegisterButton.Content = registered ? "Turn off" : "Turn on";
+				? L.T("On. ContextShell draws the right-click menu.")
+				: L.T("Off. File Explorer uses the standard Windows menu.");
+			RegisterButton.Content = L.T(registered ? "Turn off" : "Turn on");
 			_loading = false;
 		}
 
@@ -124,7 +125,7 @@ namespace ContextShell.Settings.Pages
 			await Task.Delay(1500);
 			if(Process.GetProcessesByName("explorer").Length == 0)
 				Process.Start("explorer.exe");
-			_main.ShowToast("File Explorer restarted.");
+			_main.ShowToast(L.T("File Explorer restarted."));
 		}
 
 		private async Task RunShell(string args)

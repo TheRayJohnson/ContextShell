@@ -106,7 +106,7 @@ namespace ContextShell.Settings
 			var full = Path.GetFullPath(path);
 			if(!full.StartsWith(InstallFolder.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)
 			   || !full.EndsWith(".nss", StringComparison.OrdinalIgnoreCase))
-				throw new ArgumentException("Only .nss files inside the ContextShell folder can be changed.");
+				throw new ArgumentException(L.T("Only .nss files inside the ContextShell folder can be changed."));
 		}
 
 		/// <summary>Write staged changes. Returns null on success or an error message.</summary>
@@ -184,13 +184,13 @@ namespace ContextShell.Settings
 					if(p.ExitCode != 0)
 						return File.Exists(Path.Combine(stage, "error.txt"))
 							? File.ReadAllText(Path.Combine(stage, "error.txt"))
-							: "Couldn't save the changes.";
+							: L.T("Couldn't save the changes.");
 				}
 				return null;
 			}
 			catch(Win32Exception ex) when(ex.NativeErrorCode == 1223)
 			{
-				return "Changes weren't saved because administrator permission was declined.";
+				return L.T("Changes weren't saved because administrator permission was declined.");
 			}
 			catch(Exception ex)
 			{
@@ -215,7 +215,7 @@ namespace ContextShell.Settings
 				var installed = AppInfo.FindInstallFolder();
 				// Only ever write into the real install folder, whatever the command line says.
 				if(installed == null || !Path.GetFullPath(target).TrimEnd('\\').Equals(Path.GetFullPath(installed).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
-					throw new InvalidOperationException("The target folder isn't the ContextShell install folder.");
+					throw new InvalidOperationException(L.T("The target folder isn't the ContextShell install folder."));
 
 				var pending = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 				var deletes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -251,7 +251,7 @@ namespace ContextShell.Settings
 				{
 					var full = Path.GetFullPath(kv.Key);
 					if(!full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) || !full.EndsWith(".nss", StringComparison.OrdinalIgnoreCase))
-						return "Refused to write outside the ContextShell folder.";
+						return L.T("Refused to write outside the ContextShell folder.");
 					Directory.CreateDirectory(Path.GetDirectoryName(full));
 					File.WriteAllText(full, kv.Value, new UTF8Encoding(false));
 				}
@@ -259,7 +259,7 @@ namespace ContextShell.Settings
 				{
 					var full = Path.GetFullPath(d);
 					if(!full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) || !full.EndsWith(".nss", StringComparison.OrdinalIgnoreCase))
-						return "Refused to delete outside the ContextShell folder.";
+						return L.T("Refused to delete outside the ContextShell folder.");
 					if(File.Exists(full))
 						File.Delete(full);
 				}
@@ -283,7 +283,7 @@ namespace ContextShell.Settings
 			}
 			catch(Win32Exception ex) when(ex.NativeErrorCode == 1223)
 			{
-				return "Administrator permission was declined.";
+				return L.T("Administrator permission was declined.");
 			}
 			catch(Exception ex)
 			{

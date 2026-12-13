@@ -1,3 +1,4 @@
+using ContextShell.UI;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -154,7 +155,9 @@ namespace ContextShell.Setup
 				CanCancel = false; // past the point where Windows Installer can roll back cleanly
 
 			string status;
-			if(!ActionText.TryGetValue(action ?? "", out status))
+			if(ActionText.TryGetValue(action ?? "", out status))
+				status = L.T(status);
+			else
 				status = string.IsNullOrWhiteSpace(description) ? null : description.TrimEnd('.') + "…";
 			if(status != null)
 			{
@@ -274,20 +277,20 @@ namespace ContextShell.Setup
 		{
 			switch(code)
 			{
-				case ERROR_SUCCESS: return "Completed successfully.";
-				case ERROR_INSTALL_USEREXIT: return "Setup was cancelled. No changes were made.";
-				case 1618: return "Another installation is already running. Wait for it to finish, then try again.";
-				case 1633: return "This installer doesn't support your version of Windows. Download the installer for your PC's architecture (x64, ARM64 or x86).";
-				case 1638: return "Another version of ContextShell is already installed. Uninstall it from Settings > Apps, then try again.";
-				case 1605: return "ContextShell isn't installed.";
+				case ERROR_SUCCESS: return L.T("Completed successfully.");
+				case ERROR_INSTALL_USEREXIT: return L.T("Setup was cancelled. No changes were made.");
+				case 1618: return L.T("Another installation is already running. Wait for it to finish, then try again.");
+				case 1633: return L.T("This installer doesn't support your version of Windows. Download the installer for your PC's architecture (x64, ARM64 or x86).");
+				case 1638: return L.T("Another version of ContextShell is already installed. Uninstall it from Settings > Apps, then try again.");
+				case 1605: return L.T("ContextShell isn't installed.");
 				case 1612:
-				case 1620: return "Windows Installer couldn't open the installation package. Download the installer again.";
-				case 1625: return "A system policy prevents this installation. Ask your administrator.";
-				case 1925: return "You need administrator rights to install ContextShell.";
-				case 112: return "There isn't enough disk space on the selected drive.";
+				case 1620: return L.T("Windows Installer couldn't open the installation package. Download the installer again.");
+				case 1625: return L.T("A system policy prevents this installation. Ask your administrator.");
+				case 1925: return L.T("You need administrator rights to install ContextShell.");
+				case 112: return L.T("There isn't enough disk space on the selected drive.");
 				case ERROR_INSTALL_FAILURE:
 				default:
-					return "Windows Installer reported an error and rolled back the changes. The setup log has the details.";
+					return L.T("Windows Installer reported an error and rolled back the changes. The setup log has the details.");
 			}
 		}
 

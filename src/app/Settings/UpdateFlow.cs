@@ -40,11 +40,11 @@ namespace ContextShell.Settings
 			}
 			catch(OperationCanceledException)
 			{
-				return "Download cancelled.";
+				return L.T("Download cancelled.");
 			}
 			catch(Exception ex)
 			{
-				return "Couldn't download the update. " + ex.Message;
+				return L.T("Couldn't download the update.") + " " + ex.Message;
 			}
 
 			try
@@ -55,11 +55,11 @@ namespace ContextShell.Settings
 			}
 			catch(Win32Exception ex) when(ex.NativeErrorCode == 1223)
 			{
-				return "The update needs administrator permission to install.";
+				return L.T("The update needs administrator permission to install.");
 			}
 			catch(Exception ex)
 			{
-				return "Couldn't start the installer. " + ex.Message;
+				return L.T("Couldn't start the installer.") + " " + ex.Message;
 			}
 		}
 

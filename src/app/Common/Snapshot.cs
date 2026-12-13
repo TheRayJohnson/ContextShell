@@ -28,6 +28,7 @@ namespace ContextShell.UI
 			TextElement.SetForeground(host, (Brush)Application.Current.FindResource("TextPrimaryBrush"));
 			TextElement.SetFontFamily(host, window.FontFamily);
 			TextElement.SetFontSize(host, window.FontSize);
+			host.Language = window.Language;
 
 			host.Measure(new Size(width, height));
 			host.Arrange(new Rect(0, 0, width, height));

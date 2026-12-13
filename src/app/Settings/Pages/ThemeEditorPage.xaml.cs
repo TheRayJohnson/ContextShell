@@ -20,6 +20,7 @@ namespace ContextShell.Settings.Pages
 		{
 			_main = main;
 			InitializeComponent();
+			L.Apply(this);
 
 			bool builtIn = source.IsPreset;
 			// Editing a built-in theme works on a copy so updates can still refresh the originals.
@@ -27,10 +28,10 @@ namespace ContextShell.Settings.Pages
 			_theme.FilePath = builtIn || isNew ? null : source.FilePath;
 			_originalName = _theme.FilePath == null ? null : source.Name;
 
-			HeaderTitle.Text = isNew ? "New theme" : builtIn ? $"Customize {AppearancePage.DisplayName(source.Name)}" : $"Edit {AppearancePage.DisplayName(source.Name)}";
+			HeaderTitle.Text = isNew ? L.T("New theme") : L.F(builtIn ? "Customize {0}" : "Edit {0}", AppearancePage.DisplayName(source.Name));
 			HeaderHint.Text = builtIn
-				? "Built-in themes aren't changed. Your version is saved as a new theme."
-				: "Every option from the theme docs. Leave an option on Default to use the base style.";
+				? L.T("Built-in themes aren't changed. Your version is saved as a new theme.")
+				: L.T("Every option from the theme docs. Leave an option on Default to use the base style.");
 
 			NameBox.Text = _theme.Name;
 			DescriptionBox.Text = _theme.Description;
@@ -66,7 +67,7 @@ namespace ContextShell.Settings.Pages
 		{
 			var header = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
 			header.Children.Add(new TextBlock { Text = group.Glyph, Style = (Style)FindResource("IconText") });
-			header.Children.Add(new TextBlock { Text = group.Title, Style = (Style)FindResource("BodyStrongText"), Margin = new Thickness(12, 0, 0, 0) });
+			header.Children.Add(new TextBlock { Text = L.T(group.Title), Style = (Style)FindResource("BodyStrongText"), Margin = new Thickness(12, 0, 0, 0) });
 
 			var body = editor.BuildGroup(group);
 			var expander = new Expander
@@ -112,12 +113,12 @@ namespace ContextShell.Settings.Pages
 			var slug = Slug(NameBox.Text);
 			string error = null;
 			if(slug.Length == 0)
-				error = "Give the theme a name.";
+				error = L.T("Give the theme a name.");
 			else if(AppearancePage.BuiltIn.ContainsKey(slug))
-				error = "That name is used by a built-in theme.";
+				error = L.T("That name is used by a built-in theme.");
 			else if(!string.Equals(slug, _originalName, StringComparison.OrdinalIgnoreCase)
 			        && _main.Store.Exists(Path.Combine(_main.Store.ThemesFolder, slug + ".nss")))
-				error = "A theme with this name already exists.";
+				error = L.T("A theme with this name already exists.");
 			NameError.Text = error ?? "";
 			NameError.Visibility = error == null ? Visibility.Collapsed : Visibility.Visible;
 			return error == null;

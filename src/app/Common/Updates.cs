@@ -131,9 +131,9 @@ namespace ContextShell.UI
 		public static async Task<string> DownloadAsync(ReleaseInfo release, IProgress<double> progress, CancellationToken ct)
 		{
 			if(release.SetupUrl == null)
-				throw new InvalidOperationException($"This release has no installer for {AppInfo.OSArchitecture} Windows.");
+				throw new InvalidOperationException(L.F("This release has no installer for {0} Windows.", AppInfo.OSArchitecture));
 			if(release.ChecksumsUrl == null)
-				throw new InvalidOperationException("This release has no SHA256SUMS.txt, so the download can't be verified.");
+				throw new InvalidOperationException(L.T("This release has no SHA256SUMS.txt, so the download can't be verified."));
 
 			var sums = await Http.GetStringAsync(release.ChecksumsUrl).ConfigureAwait(false);
 			var expected = sums.Split('\n')
@@ -142,7 +142,7 @@ namespace ContextShell.UI
 				.Select(parts => parts[0].ToLowerInvariant())
 				.FirstOrDefault();
 			if(expected == null)
-				throw new InvalidOperationException($"SHA256SUMS.txt has no entry for {release.SetupName}.");
+				throw new InvalidOperationException(L.F("SHA256SUMS.txt has no entry for {0}.", release.SetupName));
 
 			var dir = Path.Combine(Path.GetTempPath(), "ContextShell-Update");
 			Directory.CreateDirectory(dir);
@@ -173,7 +173,7 @@ namespace ContextShell.UI
 					{
 						output.Close();
 						File.Delete(path);
-						throw new InvalidOperationException("The downloaded installer failed its checksum check and was deleted.");
+						throw new InvalidOperationException(L.T("The downloaded installer failed its checksum check and was deleted."));
 					}
 				}
 			}

@@ -1,3 +1,4 @@
+using ContextShell.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -73,9 +74,9 @@ namespace ContextShell.Settings.Themes
 		private static IEnumerable<ThemeField> ColorStates(string prefix, string what) => new[]
 		{
 			Color(prefix + ".normal", what),
-			Color(prefix + ".select", what + " (hover)"),
-			Color(prefix + ".normal.disabled", what + " (disabled)"),
-			Color(prefix + ".select.disabled", what + " (disabled, hover)"),
+			Color(prefix + ".select", L.F("{0} (hover)", L.T(what))),
+			Color(prefix + ".normal.disabled", L.F("{0} (disabled)", L.T(what))),
+			Color(prefix + ".select.disabled", L.F("{0} (disabled, hover)", L.T(what))),
 		};
 
 		private static List<ThemeGroup> Build()
