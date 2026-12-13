@@ -44,6 +44,7 @@ namespace Nilesoft
 				auto_expr separator;
 				auto_expr keys;
 				auto_expr lookalike;
+				auto_expr log;
 				struct
 				{
 					auto_expr disabled;

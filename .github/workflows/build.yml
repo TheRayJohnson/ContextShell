@@ -39,7 +39,9 @@ jobs:
       run: |
         $wxi = Get-Content src/setup/wix/var.wxi -Raw
         if($wxi -notmatch "Version\s*=\s*'([0-9.]+)'") { throw 'No version in var.wxi' }
-        if("v$($Matches[1])" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME doesn't match var.wxi version $($Matches[1])" }
+        # A suffix (v1.9.27-beta.1) makes a pre-release of the same version.
+        $tagVersion = $env:GITHUB_REF_NAME -replace '-.*$', ''
+        if("v$($Matches[1])" -ne $tagVersion) { throw "Tag $env:GITHUB_REF_NAME doesn't match var.wxi version $($Matches[1])" }
 
     - name: Add MSBuild to PATH
       uses: microsoft/setup-msbuild@v2
@@ -147,4 +149,10 @@ jobs:
     - name: Publish release
       env:
         GH_TOKEN: ${{github.token}}
-      run: gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --title "ContextShell $GITHUB_REF_NAME" --generate-notes
+      # Tags with a suffix (v1.9.27-beta.1) are published as pre-releases. The in-app updater
+      # reads releases/latest, which never returns a pre-release, so only people given the
+      # link get them.
+      run: |
+        prerelease=()
+        if [[ "$GITHUB_REF_NAME" == *-* ]]; then prerelease=(--prerelease); fi
+        gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --title "ContextShell $GITHUB_REF_NAME" --generate-notes "${prerelease[@]}"

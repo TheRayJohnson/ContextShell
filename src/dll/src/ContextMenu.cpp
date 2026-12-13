@@ -3083,6 +3083,9 @@ namespace Nilesoft
 				if(_context.eval_number(sets->modify_items.lookalike, obj))
 					_settings.modify_items.lookalike = obj.to_number<int>();
 
+				if(_context.eval_number(sets->modify_items.log, obj))
+					_settings.modify_items.log = obj.to_bool();
+
 				if(_context.eval_number(sets->modify_items.remove.duplicate, obj))
 					_settings.modify_items.remove.duplicate = obj.to_number<bool>();
 
@@ -3119,6 +3122,7 @@ namespace Nilesoft
 				_settings.modify_items.keys = false;
 				_settings.modify_items.remove.duplicate = false;
 				_settings.modify_items.lookalike = 0;
+				_settings.modify_items.log = false;
 				_settings.modify_items.remove.disabled = false;
 				_settings.modify_items.remove.separator = false;
 			}
@@ -4217,6 +4221,8 @@ namespace Nilesoft
 			}
 		}
 
+		static string describe_item(const menuitem_t *item);
+
 		void ContextMenu::build_system_menuitems(HMENU hMenu, menuitem_t *menu, bool is_root)
 		{
 			::SendMessageW(hwnd.owner, WM_INITMENUPOPUP, reinterpret_cast<WPARAM>(hMenu), 0xFFFFFFFF);
@@ -4224,6 +4230,14 @@ namespace Nilesoft
 			auto itmes_count = ::GetMenuItemCount(hMenu);
 
 			menu->items.reserve(itmes_count);
+
+			const bool log = _settings.modify_items.log;
+			if(log)
+			{
+				if(is_root)
+					log_menu_start();
+				_log.write(L"\r\n  read %s (%d items)", is_root ? L"<root>" : (menu->path.empty() ? menu->name : menu->path + L'/' + menu->name).c_str(), itmes_count);
+			}
 
 			for(int i = 0; i < itmes_count; i++)
 			{
@@ -4268,14 +4282,25 @@ namespace Nilesoft
 						item->image = MenuItemInfo::FindImage(&mii);
 
 						if(item->disabled && _settings.modify_items.remove.disabled)
+						{
+							if(log)
+							{
+								string t;
+								if(mii.cch > 0) t.append(mii.dwTypeData, mii.cch);
+								_log.write(L"\r\n    wID=%u \"%s\"  removed: disabled (modify.remove.disabled)", mii.wID, t.c_str());
+							}
 							continue;
-						
+						}
+
 						if(mii.cch > 0)
 						{
 							item->title = title.release(mii.cch).move();
 							item->hash = MenuItemInfo::normalize(item->title, &item->name, &item->tab, &item->length, &item->keys);
 
 							item->ui = Initializer::get_muid(item->hash);
+
+							if(log)
+								_log.write(L"\r\n    %s", describe_item(item.get()).c_str());
 
 							if(!item->is_menu() && is_root && item->disabled)
 							{
@@ -4303,13 +4328,19 @@ namespace Nilesoft
 											// (FastCopy adds its own "Copy"). Keep both; resolve_native_identity
 											// gives the Windows identity to this one only.
 											if(item->ui && native_order(item.get()) < native_order(im))
+											{
+												if(log) _log.write(L"\r\n      kept: same title as wID=%u, this one has the lower command ID", im->wid);
 												break;
+											}
 
 											// Copy, Paste and the other edit items are never true duplicates: an app
 											// item with the same name (FastCopy's "Paste") is a different action, in
 											// whichever order they come. Keep both; modify.lookalike decides.
 											if(item->ui && is_edit_item(item->ui->id))
+											{
+												if(log) _log.write(L"\r\n      kept: same title as wID=%u, edit items are never duplicates", im->wid);
 												break;
+											}
 
 											found_duplicate = 1;
 											if(im->disabled)
@@ -4317,9 +4348,12 @@ namespace Nilesoft
 												if(!item->disabled)
 												{
 													found_duplicate = 2;
+													if(log) _log.write(L"\r\n      replaces disabled duplicate wID=%u", im->wid);
 													menu->items[indexof] = item.release();
 												}
 											}
+											if(found_duplicate == 1 && log)
+												_log.write(L"\r\n      removed: duplicate of wID=%u (modify.remove.duplicate)", im->wid);
 											break;
 										}
 									}
@@ -4357,6 +4391,67 @@ namespace Nilesoft
 			resolve_native_identity(menu);
 		}
 
+		// modify.log: one line per menu item, written to shell.log. For reports where a Windows or
+		// app item is missing or shown twice, so the cause can be read from the user's own machine.
+		static string describe_item(const menuitem_t *item)
+		{
+			string s;
+			if(item->is_separator())
+			{
+				s.append_format(L"wID=%u separator", item->wid);
+				return s.move();
+			}
+
+			s.append_format(L"wID=%u %s \"%s\" hash=%08X", item->wid, item->is_menu() ? L"menu" : L"item",
+							item->title.c_str(), item->hash);
+			if(item->ui)
+				s.append_format(L"  windows=\"%s\" res=%u", item->ui->title.c_str(), item->ui->res_id);
+			else if(item->not_native)
+				s.append(L"  look-alike");
+			if(item->disabled)
+				s.append(L"  disabled");
+			return s.move();
+		}
+
+		void ContextMenu::log_menu_start()
+		{
+			_log.write(L"\r\n\r\n%s menu log (modify.log)  %s build %s",
+					   Logger::Now().c_str(), ver->Name.c_str(), ver->BuildNumber.c_str());
+			_log.write(L"\r\n  window=%u front=%d  remove.duplicate=%d remove.disabled=%d lookalike=%d",
+					   Selected.Window.id, Selected.front, (int)_settings.modify_items.remove.duplicate,
+					   (int)_settings.modify_items.remove.disabled, _settings.modify_items.lookalike);
+
+			// The names ContextShell expects for Windows' own items, read from shell32 on this machine.
+			// A mismatch with the titles below means those items are not recognised.
+			static const std::pair<uint32_t, const wchar_t *> ids[] = {
+				{ IDENT_ID_CUT, L"cut" }, { IDENT_ID_COPY, L"copy" }, { IDENT_ID_PASTE, L"paste" },
+				{ IDENT_ID_PASTE_SHORTCUT, L"paste shortcut" }, { IDENT_ID_DELETE, L"delete" },
+				{ IDENT_ID_RENAME, L"rename" }, { IDENT_ID_CREATE_SHORTCUT, L"create shortcut" },
+			};
+			for(auto &id : ids)
+			{
+				auto it = Initializer::MAP_MUID.find(id.first);
+				if(it == Initializer::MAP_MUID.end())
+					_log.write(L"\r\n  windows %s: not loaded", id.second);
+				else
+					_log.write(L"\r\n  windows %s: \"%s\" hash=%08X res=%u", id.second,
+							   it->second.title.c_str(), it->second.hash, it->second.res_id);
+			}
+		}
+
+		void ContextMenu::log_menu_tree(menuitem_t *menu, int depth)
+		{
+			string indent;
+			for(int i = 0; i < depth * 2; i++) indent.append(L' ');
+			for(auto item : menu->items)
+			{
+				_log.write(L"\r\n%s%s  visibility=%d position=%d", indent.c_str(), describe_item(item).c_str(),
+						   (int)item->visibility, (int)item->position);
+				if(item->is_menu())
+					log_menu_tree(item, depth + 1);
+			}
+		}
+
 		// Windows items are recognised by their title. A shell extension can add an item with the
 		// same title as a Windows item (FastCopy adds "Copy", "Delete" and "Paste"), and both would
 		// then get the Windows identity and icon, so the extension's item looks like the real one.
@@ -4388,6 +4483,8 @@ namespace Nilesoft
 				auto item = menu->items[i];
 				if(owners[i] && owners[i] != item)
 				{
+					if(_settings.modify_items.log)
+						_log.write(L"\r\n  look-alike: wID=%u \"%s\" is another app's item, Windows item is wID=%u", item->wid, item->title.c_str(), owners[i]->wid);
 					item->ui = nullptr;
 					item->not_native = true;
 					if(std::find(windows_items.begin(), windows_items.end(), owners[i]) == windows_items.end())
@@ -4413,6 +4510,8 @@ namespace Nilesoft
 					{
 						if(s->hash == item->hash && s->type == item->type)
 						{
+							if(_settings.modify_items.log)
+								_log.write(L"\r\n  removed: look-alike wID=%u \"%s\" duplicates wID=%u (modify.remove.duplicate)", item->wid, item->title.c_str(), s->wid);
 							delete item;
 							return true;
 						}
@@ -4437,7 +4536,11 @@ namespace Nilesoft
 					: std::find(windows_items.begin(), windows_items.end(), item) != windows_items.end();
 
 				if(remove)
+				{
+					if(_settings.modify_items.log)
+						_log.write(L"\r\n  removed: wID=%u \"%s\" (modify.lookalike=%d)", item->wid, item->title.c_str(), lookalike);
 					delete item;
+				}
 				return remove;
 			}), items.end());
 		}
@@ -4578,6 +4681,13 @@ namespace Nilesoft
 
 				if(_settings.modify_items.enabled)
 					build_main_system_menuitems(__system_menu_tree, true);
+
+				if(_settings.modify_items.log)
+				{
+					_log.write(L"\r\n  result after modify rules:");
+					log_menu_tree(__system_menu_tree, 2);
+					_log.write(L"\r\n");
+				}
 
 				return true;
 			}

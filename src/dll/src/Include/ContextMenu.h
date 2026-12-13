@@ -613,7 +613,9 @@ plutovg_move_to(pluto, start.x, start.y);
 					// Items with a Windows item's title added by another app: 0 show both,
 					// 1 Windows item only, 2 the other app's item only.
 					int lookalike = 0;
-					
+					// Write how Explorer's items were recognised and filtered to shell.log.
+					bool log = false;
+
 					struct
 					{
 						bool duplicate = false;
@@ -764,6 +766,8 @@ plutovg_move_to(pluto, start.x, start.y);
 			int InvokeCommand(int id);	
 			void build_system_menuitems(HMENU hMenu, menuitem_t *menu, bool is_root = false);
 			void resolve_native_identity(menuitem_t *menu);
+			void log_menu_start();
+			void log_menu_tree(menuitem_t *menu, int depth);
 			void build_main_system_menuitems(menuitem_t *menu, bool is_root = false);
 
 
