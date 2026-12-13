@@ -96,21 +96,24 @@
 				</Directory>
 				<Directory Id='LANG' Name='lang'>
 					<Component Id='LANG' Guid='{BBE59710-FA39-47B8-8A20-866171A0D262}'>
+						<!-- Before 1.9.26 some files had two-letter names, which the menu never matched. Upgrades leave
+						     them in place (a hand-written import may name one), so remove them on uninstall. -->
+						<RemoveFile Id='PurgeOldLang' Name='??.nss' On='uninstall' />
 						<File Id='en.nss' Source='$(var.bin)\imports\lang\en.nss' />
-						<File Id='ar.nss' Source='$(var.bin)\imports\lang\ar.nss' />
+						<File Id='ar_SA.nss' Source='$(var.bin)\imports\lang\ar-SA.nss' />
 						<File Id='de_DE.nss' Source='$(var.bin)\imports\lang\de-DE.nss' />
 						<File Id='es_ES.nss' Source='$(var.bin)\imports\lang\es-ES.nss' />
-						<File Id='ko.nss' Source='$(var.bin)\imports\lang\ko.nss' />
-						<File Id='no.nss' Source='$(var.bin)\imports\lang\no.nss' />
+						<File Id='ko_KR.nss' Source='$(var.bin)\imports\lang\ko-KR.nss' />
+						<File Id='nb_NO.nss' Source='$(var.bin)\imports\lang\nb-NO.nss' />
 						<File Id='pt_BR.nss' Source='$(var.bin)\imports\lang\pt-BR.nss' />
 						<File Id='zh_CN.nss' Source='$(var.bin)\imports\lang\zh-CN.nss' />
-						<File Id='it.nss' Source='$(var.bin)\imports\lang\it.nss' />
-						<File Id='ja.nss' Source='$(var.bin)\imports\lang\ja.nss' />
-						<File Id='ro.nss' Source='$(var.bin)\imports\lang\ro.nss' />
-						<File Id='ru.nss' Source='$(var.bin)\imports\lang\ru.nss' />
-						<File Id='sl.nss' Source='$(var.bin)\imports\lang\sl.nss' />
-						<File Id='tr.nss' Source='$(var.bin)\imports\lang\tr.nss' />
-						<File Id='ua.nss' Source='$(var.bin)\imports\lang\ua.nss' />
+						<File Id='it_IT.nss' Source='$(var.bin)\imports\lang\it-IT.nss' />
+						<File Id='ja_JP.nss' Source='$(var.bin)\imports\lang\ja-JP.nss' />
+						<File Id='ro_RO.nss' Source='$(var.bin)\imports\lang\ro-RO.nss' />
+						<File Id='ru_RU.nss' Source='$(var.bin)\imports\lang\ru-RU.nss' />
+						<File Id='sl_SI.nss' Source='$(var.bin)\imports\lang\sl-SI.nss' />
+						<File Id='tr_TR.nss' Source='$(var.bin)\imports\lang\tr-TR.nss' />
+						<File Id='uk_UA.nss' Source='$(var.bin)\imports\lang\uk-UA.nss' />
 						<File Id='zh_TW.nss' Source='$(var.bin)\imports\lang\zh-TW.nss' />
 					</Component>
 				</Directory>
