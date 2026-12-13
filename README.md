@@ -124,6 +124,25 @@ is available. Updating downloads the setup EXE for your architecture, checks it 
 `SHA256SUMS.txt`, and runs it. Your themes and menu settings are kept. Turn this off in Settings > Updates, or install
 with `AUTOUPDATE=0`.
 
+## Languages
+
+**Settings and Setup** are available in English and Simplified Chinese (zh-CN), following the Windows display language.
+The Chinese translation was contributed by [zhou2252022694-del](https://github.com/zhou2252022694-del).
+
+**The right-click menu** picks its translation from the Windows regional format. German, Spanish (Spain), Portuguese
+(Brazil), Simplified Chinese and Traditional Chinese load automatically. Other translation files in
+`src/bin/imports/lang` are not picked up automatically yet. To use one, point the `import lang` line in `shell.nss`
+at it.
+
+**Corrections and updates for future strings are very welcome.** Open an
+[issue](https://github.com/TheRayJohnson/ContextShell/issues) or a pull request.
+
+* Menu strings: `src/bin/imports/lang/<language>.nss`.
+* Settings and Setup strings: `src/app/Common/Lang/<language>.txt`, one per line: English, a tab, the translation.
+  `src/app/check-strings.ps1` lists missing strings and mismatched placeholders.
+
+I may look into a localization platform such as [OneSky](https://www.oneskyapp.com/) at some point.
+
 ## Build
 
 Requirements: Visual Studio 2022 with "Desktop development with C++" (v143, including ARM64 tools if you build ARM64),
